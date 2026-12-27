@@ -1,0 +1,2006 @@
+/* ---------------------------------------------------------------
+   Font: Bricolage Grotesque (SIL OFL 1.1), self-hosted.
+   One variable file covers weight 200–800 and width 75–100%.
+---------------------------------------------------------------- */
+@font-face {
+  font-family: "Bricolage";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2-variations"),
+       url("../fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   Tokens
+---------------------------------------------------------------- */
+:root {
+  --paper: #eceef1;
+  --ink: #161a22;
+  --muted: #555d6d;
+  --rule: #c6cbd3;
+  --accent: #2f45d6;
+  --mark: #ffe14d;
+  /* ROB 3D model materials (rob.html): real-world plastic colours, the
+     same in light and dark mode, like a photo */
+  --model-light: #e4e2dc;
+  --model-dark: #2b2f36;
+  --model-glass: #101a2b;
+  /* Home work map: one colour per job (Okabe-Ito, colourblind-safe);
+     only for the map pins, route legs and their list swatches */
+  --job-tsolum: #009e73;
+  --job-kelowna: #cc79a7;
+  --job-yukon: #56b4e9;
+  --job-eccc: #0072b2;
+  --job-raze: #d55e00;
+  --job-geobc: #e69f00;
+  --job-mirsee: #161a22;
+
+  --font: "Bricolage", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (ratio ~1.25) */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.625rem;
+  --step-3: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --measure: 38rem;
+
+  /* Chart series colors (School page pie). Validated for CVD and contrast
+     against --paper in this order around the pie; don't reorder or reuse. */
+  --series-cs: #257de0;
+  --series-data: #00b894;
+  --series-gis: #f47230;
+  --series-eesc: #6a4ce2;
+  --series-breadth: #f2a600;
+  --series-coop: #ee7fac;
+
+  /* Photo backdrop scenes (.scenic pages). The photos sit under a warm
+     dark wash, so these stay the same in light and dark mode. */
+  --scene-base: #17110d;
+  --scene-glow: #6b3a16;
+  --scene-ink: #f4ede4;
+  --scene-muted: #d3c6b7;
+  --scene-rule: rgb(244 237 228 / 0.24);
+  --scene-accent: #ffc28f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14171d;
+    --ink: #e4e7ec;
+    --muted: #9aa2b1;
+    --rule: #2c323d;
+    --accent: #93a1ff;
+    --mark: #ffe14d;
+
+    --series-cs: #338ced;
+    --series-data: #00a888;
+    --series-gis: #e76624;
+    --series-eesc: #9887ef;
+    --series-breadth: #d28e05;
+    --series-coop: #e24d8b;
+    --job-tsolum: #2fbf96;
+    --job-kelowna: #e08fbe;
+    --job-yukon: #6cc3f2;
+    --job-eccc: #4a9fe0;
+    --job-raze: #f07a2a;
+    --job-geobc: #f2b233;
+    --job-mirsee: #e4e7ec;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Base
+---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  font-weight: 380;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection { background: var(--mark); color: #161a22; }
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.5rem 0.9rem;
+  z-index: 10;
+}
+.skip:focus { top: 0.75rem; }
+
+/* ---------------------------------------------------------------
+   Header
+---------------------------------------------------------------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.25rem var(--gutter);
+}
+
+.top__home {
+  color: var(--ink);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: var(--step-1);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.top__nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem clamp(1rem, 3vw, 2rem); }
+.top__nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+.top__nav a:hover,
+.top__nav a[aria-current="page"] { color: var(--accent); }
+
+/* ---------------------------------------------------------------
+   Hero: the name is the one loud thing on the page.
+---------------------------------------------------------------- */
+.hero {
+  padding: clamp(2rem, 8vw, 6rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+}
+
+.hero__name {
+  font-size: clamp(3.75rem, 17vw, 15rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+  margin-left: -0.04em;           /* optical alignment of the J */
+  animation: settle 1.1s cubic-bezier(.2, .7, .1, 1) both;
+}
+
+/* One page-load moment: the name tightens into place. */
+@keyframes settle {
+  from { font-stretch: 100%; font-weight: 300; letter-spacing: 0; opacity: 0.2; }
+  to   { font-stretch: 75%;  font-weight: 800; letter-spacing: -0.035em; opacity: 1; }
+}
+
+.hero__body {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hero__lede {
+  font-size: var(--step-2);
+  line-height: 1.3;
+  font-weight: 400;
+  max-width: 30ch;
+}
+
+.facts {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  max-width: 24rem;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+}
+.facts dt { color: var(--muted); }
+
+@media (min-width: 52rem) {
+  .hero__body {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Sections
+---------------------------------------------------------------- */
+.section {
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
+  border-top: 1px solid var(--rule);
+}
+
+.section__title {
+  font-size: var(--step-3);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.section__intro {
+  color: var(--muted);
+  margin-top: 0.6rem;
+  max-width: var(--measure);
+}
+
+/* ---------------------------------------------------------------
+   Projects: native <details>, no JavaScript needed.
+---------------------------------------------------------------- */
+.projects { margin-top: 2.25rem; }
+
+.project { border-top: 1px solid var(--rule); }
+.project:last-child { border-bottom: 1px solid var(--rule); }
+
+.project summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "name year"
+    "line line";
+  gap: 0.25rem 1.5rem;
+  padding: 1.25rem 2.25rem 1.25rem 0;
+  position: relative;
+}
+.project summary::-webkit-details-marker { display: none; }
+
+/* Plus sign that turns into a minus when open */
+.project summary::before,
+.project summary::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  top: 1.95rem;
+  width: 0.9rem;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease;
+}
+.project summary::after { transform: rotate(90deg); }
+.project[open] summary::after { transform: rotate(0deg); }
+
+.project__name {
+  grid-area: name;
+  font-size: var(--step-2);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.15;
+}
+.project__line { grid-area: line; color: var(--muted); max-width: var(--measure); }
+.project__year {
+  grid-area: year;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+
+.project summary:hover .project__name { color: var(--accent); }
+
+.project__body {
+  display: grid;
+  gap: 1.1rem;
+  padding: 0 0 2rem;
+  max-width: var(--measure);
+  animation: reveal 0.3s ease both;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-0.35rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.stack { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.stack li {
+  font-size: var(--step--1);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+}
+
+.project__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: 500; }
+
+@media (min-width: 52rem) {
+  .project summary {
+    grid-template-columns: 12rem 1fr auto;
+    grid-template-areas: "name line year";
+    align-items: baseline;
+  }
+  .project summary::before,
+  .project summary::after { top: 50%; }
+  .project__body { margin-left: 13.5rem; }
+}
+
+/* ---------------------------------------------------------------
+   Prose: plain paragraphs of body text (About, School).
+---------------------------------------------------------------- */
+.prose { display: grid; gap: 1rem; margin-top: 1.25rem; max-width: var(--measure); }
+.prose strong { font-weight: 650; }
+
+/* A quiet heading inside a section */
+.subhead {
+  font-size: var(--step-1);
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 2.75rem 0 0;
+}
+.subhead + .stack,
+.subhead + .timeline,
+.subhead + .prose { margin-top: 1rem; }
+
+.prose--flush { margin-top: 0; }
+
+/* ---------------------------------------------------------------
+   Two-column split: text beside a card on wide screens,
+   stacked on phones.
+---------------------------------------------------------------- */
+.split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.75rem; }
+.split--spaced { margin-top: 0; }
+
+@media (min-width: 52rem) {
+  .split {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------
+   Cards: quiet bordered boxes, with an optional image area.
+---------------------------------------------------------------- */
+.card {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0;
+}
+.card__label { color: var(--muted); font-size: var(--step--1); }
+.card__title { font-size: var(--step-1); font-weight: 650; line-height: 1.25; }
+.card__text { color: var(--muted); }
+
+.art {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rule) 45%, transparent);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--step--1);
+  text-align: center;
+  padding: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.art--photo { aspect-ratio: 4 / 3; }
+.art--square { aspect-ratio: 1; }
+.art--poster { aspect-ratio: 2 / 3; }
+.art--portrait { aspect-ratio: 3 / 4; }
+.art--wide { aspect-ratio: 3 / 1; }
+.section > .points { margin-top: 1.25rem; }
+.art--auto { aspect-ratio: auto; }
+.art--auto img { height: auto; }
+.rob-data { margin-top: 2rem; max-width: 30rem; }
+.rob-data td:nth-child(n+2), .rob-data th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.rob-data tr:last-child td { font-weight: 650; }
+.rob-data caption { text-align: left; font-weight: 600; padding-bottom: 0.5rem; }
+.figure--wide { margin-top: 1.25rem; }
+figure.card > .art { margin-bottom: 0.35rem; }
+
+/* Image on the left, text on the right (slider cards) */
+.card--media {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 1.25rem;
+  align-items: center;
+}
+.card--media > .art { margin-bottom: 0; }
+.card__body { display: grid; gap: 0.35rem; align-content: center; }
+.art:has(img) { padding: 0; }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.art--logo img { object-fit: contain; }
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin-top: 1rem;
+}
+.cards--two { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.cards--gallery { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+@media (min-width: 52rem) {
+  .cards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.facts--card { max-width: none; }
+.facts--card div { grid-template-columns: 6rem 1fr; }
+
+/* ---------------------------------------------------------------
+   Slider (About page games and anime). No JavaScript: hidden
+   radio buttons hold which slide is showing; the dots and arrows
+   are <label>s for them, so they work in every browser. Arrow
+   keys move between slides once a dot has focus. Supports up to
+   6 slides; add more nth-of-type rules to go past that.
+---------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.slider {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas:
+    "view view view"
+    "dots prev next";
+  align-items: center;
+  gap: 1rem 0.5rem;
+  margin-top: 1rem;
+}
+
+.slider__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slider__viewport { grid-area: view; overflow: hidden; border-radius: 12px; }
+.slider__track { display: flex; transition: transform 0.35s ease; }
+.slider__slide { flex: 0 0 100%; }
+
+/* Move the track to the checked slide */
+.slider__input:nth-of-type(2):checked ~ .slider__viewport .slider__track { transform: translateX(-100%); }
+.slider__input:nth-of-type(3):checked ~ .slider__viewport .slider__track { transform: translateX(-200%); }
+.slider__input:nth-of-type(4):checked ~ .slider__viewport .slider__track { transform: translateX(-300%); }
+.slider__input:nth-of-type(5):checked ~ .slider__viewport .slider__track { transform: translateX(-400%); }
+.slider__input:nth-of-type(6):checked ~ .slider__viewport .slider__track { transform: translateX(-500%); }
+
+/* Dots */
+.slider__dots { grid-area: dots; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.slider__dots label {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.slider__dots label::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--rule);
+}
+.slider__dots label:hover::before { background: var(--muted); }
+
+.slider__input:nth-of-type(1):checked ~ .slider__dots label:nth-child(1)::before,
+.slider__input:nth-of-type(2):checked ~ .slider__dots label:nth-child(2)::before,
+.slider__input:nth-of-type(3):checked ~ .slider__dots label:nth-child(3)::before,
+.slider__input:nth-of-type(4):checked ~ .slider__dots label:nth-child(4)::before,
+.slider__input:nth-of-type(5):checked ~ .slider__dots label:nth-child(5)::before,
+.slider__input:nth-of-type(6):checked ~ .slider__dots label:nth-child(6)::before { background: var(--accent); }
+
+.slider__input:nth-of-type(1):focus-visible ~ .slider__dots label:nth-child(1),
+.slider__input:nth-of-type(2):focus-visible ~ .slider__dots label:nth-child(2),
+.slider__input:nth-of-type(3):focus-visible ~ .slider__dots label:nth-child(3),
+.slider__input:nth-of-type(4):focus-visible ~ .slider__dots label:nth-child(4),
+.slider__input:nth-of-type(5):focus-visible ~ .slider__dots label:nth-child(5),
+.slider__input:nth-of-type(6):focus-visible ~ .slider__dots label:nth-child(6) {
+  outline: 3px solid var(--mark);
+  outline-offset: 0;
+  border-radius: 50%;
+}
+
+/* Previous / next: one arrow per slide, only the current one shows */
+.slider__arrows--prev { grid-area: prev; }
+.slider__arrows--next { grid-area: next; }
+.slider__btn {
+  display: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-size: var(--step-1);
+  line-height: 1;
+  color: var(--ink);
+  user-select: none;
+}
+label.slider__btn { cursor: pointer; }
+label.slider__btn:hover { color: var(--accent); border-color: var(--accent); }
+span.slider__btn { opacity: 0.35; }
+
+.slider__input:nth-of-type(1):checked ~ .slider__arrows .slider__btn:nth-child(1),
+.slider__input:nth-of-type(2):checked ~ .slider__arrows .slider__btn:nth-child(2),
+.slider__input:nth-of-type(3):checked ~ .slider__arrows .slider__btn:nth-child(3),
+.slider__input:nth-of-type(4):checked ~ .slider__arrows .slider__btn:nth-child(4),
+.slider__input:nth-of-type(5):checked ~ .slider__arrows .slider__btn:nth-child(5),
+.slider__input:nth-of-type(6):checked ~ .slider__arrows .slider__btn:nth-child(6) { display: grid; }
+
+/* ---------------------------------------------------------------
+   Course tables inside a <details class="project"> group.
+---------------------------------------------------------------- */
+.courses { width: 100%; border-collapse: collapse; }
+.courses th,
+.courses td {
+  text-align: left;
+  vertical-align: baseline;
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.courses th { color: var(--muted); font-weight: 500; font-size: var(--step--1); }
+.courses td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.courses td:last-child {
+  color: var(--muted);
+  font-size: var(--step--1);
+  white-space: nowrap;
+  padding-right: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------
+   Courses-over-time pie (School page). No JavaScript: a row of
+   radio buttons acts as a stepped slider, and :checked shows the
+   matching panel. Arrow keys move between stops.
+---------------------------------------------------------------- */
+.edu { position: relative; margin-top: 2rem; }
+
+/* Visually hidden but still focusable and keyboard-operable */
+.edu__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.edu__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem 0.5rem;
+  max-width: 48rem;
+  position: relative;
+}
+.edu__steps label {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  text-align: center;
+  font-size: var(--step--1);
+  line-height: 1.25;
+  color: var(--muted);
+  cursor: pointer;
+  position: relative;
+}
+.edu__steps label::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--rule);
+}
+.edu__steps label:hover { color: var(--accent); }
+
+@media (min-width: 40rem) {
+  .edu__steps { grid-template-columns: repeat(8, 1fr); }
+  /* The track runs between the first and last dot */
+  .edu__steps::before {
+    content: "";
+    position: absolute;
+    left: 6.25%;
+    right: 6.25%;
+    top: calc(0.5rem - 1px);
+    height: 2px;
+    background: var(--rule);
+  }
+}
+
+/* Stops up to the selected one are filled */
+#edu-1:checked ~ .edu__steps label:nth-child(-n+1)::before,
+#edu-2:checked ~ .edu__steps label:nth-child(-n+2)::before,
+#edu-3:checked ~ .edu__steps label:nth-child(-n+3)::before,
+#edu-4:checked ~ .edu__steps label:nth-child(-n+4)::before,
+#edu-5:checked ~ .edu__steps label:nth-child(-n+5)::before,
+#edu-6:checked ~ .edu__steps label:nth-child(-n+6)::before,
+#edu-7:checked ~ .edu__steps label:nth-child(-n+7)::before,
+#edu-8:checked ~ .edu__steps label:nth-child(-n+8)::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* The selected stop's label */
+#edu-1:checked ~ .edu__steps label:nth-child(1),
+#edu-2:checked ~ .edu__steps label:nth-child(2),
+#edu-3:checked ~ .edu__steps label:nth-child(3),
+#edu-4:checked ~ .edu__steps label:nth-child(4),
+#edu-5:checked ~ .edu__steps label:nth-child(5),
+#edu-6:checked ~ .edu__steps label:nth-child(6),
+#edu-7:checked ~ .edu__steps label:nth-child(7),
+#edu-8:checked ~ .edu__steps label:nth-child(8) {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Keyboard focus shows on the dot */
+#edu-1:focus-visible ~ .edu__steps label:nth-child(1)::before,
+#edu-2:focus-visible ~ .edu__steps label:nth-child(2)::before,
+#edu-3:focus-visible ~ .edu__steps label:nth-child(3)::before,
+#edu-4:focus-visible ~ .edu__steps label:nth-child(4)::before,
+#edu-5:focus-visible ~ .edu__steps label:nth-child(5)::before,
+#edu-6:focus-visible ~ .edu__steps label:nth-child(6)::before,
+#edu-7:focus-visible ~ .edu__steps label:nth-child(7)::before,
+#edu-8:focus-visible ~ .edu__steps label:nth-child(8)::before {
+  outline: 3px solid var(--mark);
+  outline-offset: 3px;
+}
+
+.edu__panel { display: none; gap: 2rem; margin-top: 2.25rem; align-items: center; }
+#edu-1:checked ~ .edu__panel--1,
+#edu-2:checked ~ .edu__panel--2,
+#edu-3:checked ~ .edu__panel--3,
+#edu-4:checked ~ .edu__panel--4,
+#edu-5:checked ~ .edu__panel--5,
+#edu-6:checked ~ .edu__panel--6,
+#edu-7:checked ~ .edu__panel--7,
+#edu-8:checked ~ .edu__panel--8 { display: grid; }
+
+@media (min-width: 52rem) {
+  .edu__panel { grid-template-columns: 15rem minmax(0, 28rem); gap: 3rem; }
+  .edu__photo { grid-column: 1 / -1; max-width: 28rem; }
+}
+/* Wide screens: the photo of that year's desk sits in its own column to the
+   right, beside both the term slider and the pie/table. The shown panel
+   becomes display: contents so its pie, table and photo join the .edu grid. */
+@media (min-width: 68rem) {
+  .edu {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 28rem) minmax(0, 36rem);
+    column-gap: 3rem;
+    row-gap: 2.25rem;
+    align-items: center;
+  }
+  .edu__steps { grid-column: 1 / 3; grid-row: 1; }
+  #edu-1:checked ~ .edu__panel--1,
+  #edu-2:checked ~ .edu__panel--2,
+  #edu-3:checked ~ .edu__panel--3,
+  #edu-4:checked ~ .edu__panel--4,
+  #edu-5:checked ~ .edu__panel--5,
+  #edu-6:checked ~ .edu__panel--6,
+  #edu-7:checked ~ .edu__panel--7,
+  #edu-8:checked ~ .edu__panel--8 { display: contents; }
+  .edu__pie { grid-column: 1; grid-row: 2; }
+  .edu__table { grid-column: 2; grid-row: 2; }
+  .edu__photo { grid-column: 3; grid-row: 1 / 3; max-width: none; }
+}
+
+/* Desk photo for the chosen year (same photo across a year and its summer) */
+.edu__photo { margin: 0; display: grid; gap: 0.5rem; }
+.edu__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+}
+.edu__photo figcaption { color: var(--muted); font-size: var(--step--1); }
+.edu__photo-note { font-weight: 600; }
+
+.edu__pie { width: min(15rem, 70vw); height: auto; display: block; }
+/* 2px surface-colored gap between slices */
+.edu__pie path { stroke: var(--paper); stroke-width: 2; stroke-linejoin: round; }
+
+.edu__table caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+.edu__table td:nth-child(2),
+.edu__table th:nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; }
+.edu__table td:first-child { white-space: normal; }
+
+.edu__swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  margin-right: 0.6rem;
+}
+
+.edu-c--cs { fill: var(--series-cs); background: var(--series-cs); }
+.edu-c--data { fill: var(--series-data); background: var(--series-data); }
+.edu-c--gis { fill: var(--series-gis); background: var(--series-gis); }
+.edu-c--eesc { fill: var(--series-eesc); background: var(--series-eesc); }
+.edu-c--breadth { fill: var(--series-breadth); background: var(--series-breadth); }
+.edu-c--coop { fill: var(--series-coop); background: var(--series-coop); }
+
+@media (forced-colors: active) {
+  .edu__swatch { forced-color-adjust: none; }
+}
+
+/* ---------------------------------------------------------------
+   Experience: a real sequence, so it's an ordered list.
+---------------------------------------------------------------- */
+.timeline { margin-top: 2.25rem; display: grid; gap: 2rem; }
+.timeline li { display: grid; gap: 0.35rem; max-width: 52rem; }
+.timeline__when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline__role { font-size: var(--step-1); font-weight: 650; line-height: 1.25; margin-bottom: 0.25rem; }
+.timeline p:not(.timeline__when) { max-width: var(--measure); }
+.points {
+  list-style: disc;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.points li::marker { color: var(--muted); }
+
+@media (min-width: 52rem) {
+  .timeline li { grid-template-columns: 12rem 1fr; gap: 1.5rem; }
+  .timeline__when { padding-top: 0.2rem; }
+}
+
+/* ---------------------------------------------------------------
+   Contact
+---------------------------------------------------------------- */
+.contact__lede { margin-top: 0.6rem; color: var(--muted); max-width: var(--measure); }
+
+.contact__email {
+  margin-top: 1.75rem;
+  font-size: clamp(1.75rem, 1rem + 4.5vw, 4.5rem);
+  font-weight: 700;
+  font-stretch: 80%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.contact__email a { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+
+.contact__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1.75rem; font-weight: 500; }
+
+/* ---------------------------------------------------------------
+   Footer
+---------------------------------------------------------------- */
+.foot {
+  padding: 2rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+/* ---------------------------------------------------------------
+   404 page
+---------------------------------------------------------------- */
+.lost {
+  min-height: 70vh;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  padding: var(--gutter);
+}
+.lost p { font-size: var(--step-1); max-width: 30ch; }
+
+/* ---------------------------------------------------------------
+   Work page: one vertical timeline, newest first. Each role is a
+   bordered card hanging off a line, with its initials as the stop on
+   the line and its dates beside it (left column on wide screens).
+   Filter pills are radio buttons; :has() hides the other fields'
+   roles (browsers without :has() simply show everything). Browsers
+   with scroll-driven animations fade each role in as it scrolls into
+   view; reduced motion turns that off.
+---------------------------------------------------------------- */
+.tl-filter {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tl-filter__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.tl-filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tl-filter label:hover { border-color: var(--accent); color: var(--accent); }
+.tl-filter__n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-filter__input:checked + label { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.tl-filter__input:checked + label .tl-filter__n { color: inherit; opacity: 0.7; }
+.tl-filter__input:focus-visible + label { outline: 3px solid var(--mark); outline-offset: 2px; }
+
+.tl-wrap:has(#tl-software:checked) .tl__item:not(.tl__item--software),
+.tl-wrap:has(#tl-geo:checked) .tl__item:not(.tl__item--geo),
+.tl-wrap:has(#tl-hosp:checked) .tl__item:not(.tl__item--hosp) { display: none; }
+
+.tl {
+  --rail: 2.75rem;
+  --gap: 1rem;
+  --line-x: calc(var(--rail) / 2 - 1px);
+  --line-break: 8px;
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.25rem;
+}
+/* The line: one segment per stop, from just below its logo to just
+   above the next one, with rounded ends. Each segment belongs to its
+   item, so it fades with it instead of cutting through a fading logo.
+   No segment after the last stop showing (also when a filter is on). */
+.tl__item::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--rail) + var(--line-break));
+  bottom: calc(var(--line-break) - 2rem);
+  left: var(--line-x);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+.tl__item:last-child::after,
+.tl-wrap:has(#tl-software:checked) .tl__item--software:not(:has(~ .tl__item--software))::after,
+.tl-wrap:has(#tl-geo:checked) .tl__item--geo:not(:has(~ .tl__item--geo))::after,
+.tl-wrap:has(#tl-hosp:checked) .tl__item--hosp:not(:has(~ .tl__item--hosp))::after { display: none; }
+
+.tl__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-areas:
+    "node when"
+    "node card";
+  column-gap: var(--gap);
+  row-gap: 0.6rem;
+}
+.tl__node {
+  grid-area: node;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--rail);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  box-shadow: 0 0 0 5px var(--paper);
+  color: var(--accent);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: var(--step-1);
+  letter-spacing: -0.01em;
+  overflow: hidden;
+}
+/* Company mark in the node (square crops in logos/marks/, each with its
+   own plate baked in); the thin rule keeps white plates visible. */
+.tl__node:has(img) { background: var(--paper); outline: 1px solid var(--rule); outline-offset: -1px; }
+.tl__node img { width: 100%; height: 100%; object-fit: cover; }
+.tl__when {
+  grid-area: when;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.tl__item > .role { grid-area: card; }
+
+@media (min-width: 60rem) {
+  .tl { --when: 9.5rem; --line-x: calc(var(--when) + var(--gap) + var(--rail) / 2 - 1px); }
+  .tl__item {
+    grid-template-columns: var(--when) var(--rail) minmax(0, 1fr);
+    grid-template-areas: "when node card";
+  }
+  .tl__when {
+    align-self: start;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    padding-top: 0.75rem;
+  }
+}
+
+.role {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--rule) 22%, var(--paper));
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.role:hover { border-color: var(--muted); transform: translateY(-2px); }
+.role__cat { color: var(--muted); font-size: var(--step--1); margin-bottom: 0.2rem; }
+.role__title { font-size: var(--step-1); font-weight: 650; line-height: 1.25; }
+.role__org { color: var(--muted); margin-top: 0.15rem; }
+.role__badge { color: var(--accent); font-weight: 600; }
+
+.role__body { display: grid; gap: 1rem; border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+.role__summary { display: grid; gap: 0.9rem; align-content: start; }
+.role__summary p, .role .points { max-width: var(--measure); }
+
+/* Company website in the card's top-right corner: a round arrow button
+   that opens out to show the domain when the card is hovered or the
+   link is focused. Touch screens (no hover) show the domain all the
+   time on wider screens; phones keep just the arrow. */
+.role__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: start;
+}
+.role__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  justify-content: center;
+  padding: 0 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: var(--step--1);
+  text-decoration: none;
+  transition: gap 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.role__link-text {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.35s ease, opacity 0.25s ease;
+}
+.role__link-icon { flex: none; transition: transform 0.3s ease; }
+.role:hover .role__link,
+.role__link:focus-visible { gap: 0.4rem; }
+.role:hover .role__link-text,
+.role__link:focus-visible .role__link-text { max-width: 10rem; opacity: 1; }
+.role__link:hover,
+.role__link:focus-visible { color: var(--accent); border-color: var(--accent); }
+.role__link:hover .role__link-icon,
+.role__link:focus-visible .role__link-icon { transform: translate(2px, -2px); }
+@media (hover: none) and (min-width: 40rem) {
+  .role__link { gap: 0.4rem; }
+  .role__link-text { max-width: 10rem; opacity: 1; }
+}
+
+/* Several roles at one employer (e.g. Residence Life promotions): a small
+   rail of dots inside the card, newest first, like the main timeline. */
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+.ladder > li { position: relative; padding-left: 1.5rem; display: grid; gap: 0.45rem; }
+.ladder > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.ladder > li:first-child::before { background: var(--accent); }
+.ladder > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: calc(0.4em + 15px);
+  bottom: calc(-1.4rem + 6px);
+  width: 1px;
+  background: var(--rule);
+}
+.ladder__title { margin: 0; font-size: var(--step-0); font-weight: 650; line-height: 1.3; }
+.ladder__when { margin: -0.3rem 0 0; color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+
+/* Text (summary, tools, points) on the left; a photo from the job on the right */
+.role__text { display: grid; gap: 0.9rem; align-content: start; }
+.role__photo { margin: 0; align-self: start; }
+/* Real photos keep their own shape (tall ones are capped); only the
+   empty placeholder box is 4:3 */
+.role__photo:has(img) { aspect-ratio: auto; background: none; }
+.role__photo img { height: auto; max-height: 24rem; object-position: 50% 25%; border-radius: 8px; }
+.role__photo picture { display: block; }
+@media (min-width: 56rem) {
+  .role__body { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 2rem; }
+  .role__body:not(:has(.role__photo)) { grid-template-columns: minmax(0, 1fr); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tl__item {
+      animation: tl-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes tl-in { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------
+   Photo backdrop scenes (About page). A section with .scene and a
+   photo modifier (.scene--valley etc.) gets that photo as a fixed
+   background, so it stays still while the section scrolls past like
+   a window. ::after lays the warm dark wash over it; ::before fades
+   the top and bottom edges to --scene-base, so one photo dips to dark
+   and the next rises out of it. No JavaScript. Browsers with
+   scroll-driven animations also dim the photo as it enters and
+   leaves; reduced motion turns that off. Phones (and iOS, which
+   ignores fixed backgrounds) get a normal scrolling background.
+   New photo: add a modifier below with 2560px and 1280px AVIFs plus a
+   1280px WebP fallback.
+---------------------------------------------------------------- */
+.scenic {
+  --paper: var(--scene-base);
+  --ink: var(--scene-ink);
+  --muted: var(--scene-muted);
+  --rule: var(--scene-rule);
+  --accent: var(--scene-accent);
+  color-scheme: dark;
+  color: var(--ink);
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  border-top: 0;
+  min-height: 75svh;
+  padding-block: clamp(5rem, 12vw, 9rem);
+  background: var(--scene-base) center / cover no-repeat fixed;
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--scene-base) 70%, transparent);
+}
+
+.scene--valley {
+  background-image: url("../img/backdrops/valley-1280.webp");
+  background-image: image-set(url("../img/backdrops/valley-2560.avif") type("image/avif"),
+                              url("../img/backdrops/valley-1280.webp") type("image/webp"));
+}
+.scene--meadow {
+  background-image: url("../img/backdrops/meadow-1280.webp");
+  background-image: image-set(url("../img/backdrops/meadow-2560.avif") type("image/avif"),
+                              url("../img/backdrops/meadow-1280.webp") type("image/webp"));
+}
+.scene--alpine-lake {
+  background-image: url("../img/backdrops/alpine-lake-1280.webp");
+  background-image: image-set(url("../img/backdrops/alpine-lake-2560.avif") type("image/avif"),
+                              url("../img/backdrops/alpine-lake-1280.webp") type("image/webp"));
+}
+.scene--sunset {
+  background-image: url("../img/backdrops/sunset-1280.webp");
+  background-image: image-set(url("../img/backdrops/sunset-2560.avif") type("image/avif"),
+                              url("../img/backdrops/sunset-1280.webp") type("image/webp"));
+}
+
+@media (max-width: 40rem), (hover: none) {
+  .scene { background-attachment: scroll; }
+  .scene--valley {
+    background-image: url("../img/backdrops/valley-1280.webp");
+    background-image: image-set(url("../img/backdrops/valley-1280.avif") type("image/avif"),
+                                url("../img/backdrops/valley-1280.webp") type("image/webp"));
+  }
+  .scene--meadow {
+    background-image: url("../img/backdrops/meadow-1280.webp");
+    background-image: image-set(url("../img/backdrops/meadow-1280.avif") type("image/avif"),
+                                url("../img/backdrops/meadow-1280.webp") type("image/webp"));
+  }
+  .scene--alpine-lake {
+    background-image: url("../img/backdrops/alpine-lake-1280.webp");
+    background-image: image-set(url("../img/backdrops/alpine-lake-1280.avif") type("image/avif"),
+                                url("../img/backdrops/alpine-lake-1280.webp") type("image/webp"));
+  }
+  .scene--sunset {
+    background-image: url("../img/backdrops/sunset-1280.webp");
+    background-image: image-set(url("../img/backdrops/sunset-1280.avif") type("image/avif"),
+                                url("../img/backdrops/sunset-1280.webp") type("image/webp"));
+  }
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* The warm dark wash: heavier on the left where the text sits. */
+.scene::after {
+  z-index: -2;
+  background:
+    linear-gradient(100deg,
+      color-mix(in srgb, var(--scene-base) 72%, transparent) 0%,
+      color-mix(in srgb, var(--scene-base) 38%, transparent) 65%,
+      color-mix(in srgb, var(--scene-base) 50%, transparent) 100%),
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--scene-glow) 35%, transparent),
+      color-mix(in srgb, var(--scene-base) 25%, transparent));
+}
+/* Fade the photo to dark at the section's top and bottom edges. */
+.scene::before {
+  z-index: -1;
+  --fade: clamp(6rem, 24vh, 14rem);
+  background: linear-gradient(to bottom,
+    var(--scene-base) 0.5rem,
+    color-mix(in srgb, var(--scene-base) 55%, transparent) calc(var(--fade) * 0.4),
+    transparent var(--fade),
+    transparent calc(100% - var(--fade)),
+    color-mix(in srgb, var(--scene-base) 55%, transparent) calc(100% - var(--fade) * 0.4),
+    var(--scene-base) calc(100% - 0.5rem));
+}
+
+.scene .card {
+  background: color-mix(in srgb, var(--scene-base) 62%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-shadow: none;
+}
+.scene .subhead:first-child { margin-top: 0; }
+
+@supports (animation-timeline: view()) {
+  .scene::after {
+    animation: scene-dim linear both;
+    animation-timeline: view();
+  }
+  @keyframes scene-dim {
+    from { background-color: color-mix(in srgb, var(--scene-base) 50%, transparent); }
+    30%, 70% { background-color: transparent; }
+    to   { background-color: color-mix(in srgb, var(--scene-base) 50%, transparent); }
+  }
+}
+
+/* ---------------------------------------------------------------
+   Home page landing: the hero sits on a photo under the same warm
+   dark wash as the About scenes, and the header floats over it.
+   Both get .scenic so their colours switch to the --scene-* tokens.
+---------------------------------------------------------------- */
+.landing .top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.hero--photo {
+  position: relative;
+  isolation: isolate;
+  min-height: min(100svh, 60rem);
+  display: grid;
+  align-content: end;
+  padding-top: clamp(7rem, 14vw, 10rem);
+  background: var(--scene-base) 58% 42% / cover no-repeat;
+  background-image: url("../img/backdrops/workbench-1200.webp");
+  background-image: image-set(url("../img/backdrops/workbench-1200.avif") type("image/avif"),
+                              url("../img/backdrops/workbench-1200.webp") type("image/webp"));
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--scene-base) 70%, transparent);
+}
+.hero--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--scene-base) 70%, transparent) 0,
+      transparent 9rem),
+    linear-gradient(100deg,
+      color-mix(in srgb, var(--scene-base) 80%, transparent) 0%,
+      color-mix(in srgb, var(--scene-base) 45%, transparent) 60%,
+      color-mix(in srgb, var(--scene-base) 55%, transparent) 100%),
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--scene-glow) 30%, transparent),
+      color-mix(in srgb, var(--scene-base) 45%, transparent));
+}
+
+/* School and Work pages: the title section sits on a photo, using the
+   same wash and floating header as the Home hero, but shorter. */
+.hero--campus,
+.hero--field {
+  min-height: min(70svh, 38rem);
+  border-top: 0;
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+.hero--campus {
+  background-position: center 55%;
+  background-image: url("../img/backdrops/campus-1170.webp");
+  background-image: image-set(url("../img/backdrops/campus-1170.avif") type("image/avif"),
+                              url("../img/backdrops/campus-1170.webp") type("image/webp"));
+}
+
+.hero--field {
+  background-position: 40% 30%;
+  background-image: url("../img/backdrops/field-1600.webp");
+  background-image: image-set(url("../img/backdrops/field-1600.avif") type("image/avif"),
+                              url("../img/backdrops/field-1600.webp") type("image/webp"));
+}
+
+/* ---------------------------------------------------------------
+   Home page work map. The SVG (Canada, pins, route) is generated by
+   tools/workmap/build.py from Natural Earth data and pasted inline.
+   Hovering or focusing a place in the list (or hovering its pin)
+   grows the pin and shows its label; each place has its own rule
+   below. The route draws itself in as the map scrolls into view
+   (scroll-driven animation; without support it is simply shown).
+   The mask stroke is white because masks read luminance, not colour.
+---------------------------------------------------------------- */
+.workmap__wrap { display: grid; gap: 2rem; margin-top: 2rem; }
+.workmap__svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.workmap__land path {
+  fill: color-mix(in srgb, var(--rule) 70%, var(--paper));
+  stroke: var(--paper);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.workmap__route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 1 8;
+  stroke-linecap: round;
+}
+.workmap__reveal { fill: none; stroke: #fff; stroke-width: 14; }
+.workmap__svg { --dot: 1; --dot-on: 1.6; }
+.workmap__hit { fill: transparent; }
+.workmap__dot {
+  fill: var(--accent);
+  stroke: var(--paper);
+  stroke-width: 3;
+  transform: scale(var(--dot));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+.workmap__pin--upcoming .workmap__dot { fill: var(--paper); stroke: var(--accent); }
+.workmap__pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: workmap-pulse 2.4s ease-out infinite;
+}
+@keyframes workmap-pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to   { transform: scale(3.2); opacity: 0; }
+}
+.workmap__label {
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 700;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.workmap__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.workmap__place {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+.workmap__when {
+  grid-row: 1 / span 3;
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15rem;
+}
+.workmap__where { font-weight: 650; }
+.workmap__role {
+  grid-column: 2;
+  display: grid;
+  color: var(--ink);
+  font-size: var(--step--1);
+  text-decoration: none;
+}
+.workmap__role:hover { text-decoration: underline; }
+.workmap__org { color: var(--muted); }
+
+.workmap:has(.workmap__place--tsolum:hover, .workmap__place--tsolum:focus-within, .workmap__pin--tsolum:hover) .workmap__pin--tsolum .workmap__dot { transform: scale(var(--dot-on)); }
+.workmap:has(.workmap__place--tsolum:hover, .workmap__place--tsolum:focus-within, .workmap__pin--tsolum:hover) .workmap__pin--tsolum .workmap__label { opacity: 1; }
+.workmap:has(.workmap__place--tsolum:hover, .workmap__place--tsolum:focus-within, .workmap__pin--tsolum:hover) .workmap__place--tsolum { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.workmap:has(.workmap__place--kelowna:hover, .workmap__place--kelowna:focus-within, .workmap__pin--kelowna:hover) .workmap__pin--kelowna .workmap__dot { transform: scale(var(--dot-on)); }
+.workmap:has(.workmap__place--kelowna:hover, .workmap__place--kelowna:focus-within, .workmap__pin--kelowna:hover) .workmap__pin--kelowna .workmap__label { opacity: 1; }
+.workmap:has(.workmap__place--kelowna:hover, .workmap__place--kelowna:focus-within, .workmap__pin--kelowna:hover) .workmap__place--kelowna { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.workmap:has(.workmap__place--yukon:hover, .workmap__place--yukon:focus-within, .workmap__pin--yukon:hover) .workmap__pin--yukon .workmap__dot { transform: scale(var(--dot-on)); }
+.workmap:has(.workmap__place--yukon:hover, .workmap__place--yukon:focus-within, .workmap__pin--yukon:hover) .workmap__pin--yukon .workmap__label { opacity: 1; }
+.workmap:has(.workmap__place--yukon:hover, .workmap__place--yukon:focus-within, .workmap__pin--yukon:hover) .workmap__place--yukon { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.workmap:has(.workmap__place--eccc:hover, .workmap__place--eccc:focus-within, .workmap__pin--eccc:hover) .workmap__pin--eccc .workmap__dot { transform: scale(var(--dot-on)); }
+.workmap:has(.workmap__place--eccc:hover, .workmap__place--eccc:focus-within, .workmap__pin--eccc:hover) .workmap__pin--eccc .workmap__label { opacity: 1; }
+.workmap:has(.workmap__place--eccc:hover, .workmap__place--eccc:focus-within, .workmap__pin--eccc:hover) .workmap__place--eccc { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.workmap:has(.workmap__place--raze:hover, .workmap__place--raze:focus-within, .workmap__pin--raze:hover) .workmap__pin--raze .workmap__dot { transform: scale(var(--dot-on)); }
+.workmap:has(.workmap__place--raze:hover, .workmap__place--raze:focus-within, .workmap__pin--raze:hover) .workmap__pin--raze .workmap__label { opacity: 1; }
+.workmap:has(.workmap__place--raze:hover, .workmap__place--raze:focus-within, .workmap__pin--raze:hover) .workmap__place--raze { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.workmap:has(.workmap__place--nanaimo:hover, .workmap__place--nanaimo:focus-within, .workmap__pin--nanaimo:hover) .workmap__pin--nanaimo .workmap__dot { transform: scale(var(--dot-on)); }
+.workmap:has(.workmap__place--nanaimo:hover, .workmap__place--nanaimo:focus-within, .workmap__pin--nanaimo:hover) .workmap__pin--nanaimo .workmap__label { opacity: 1; }
+.workmap:has(.workmap__place--nanaimo:hover, .workmap__place--nanaimo:focus-within, .workmap__pin--nanaimo:hover) .workmap__place--nanaimo { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.workmap:has(.workmap__place--mirsee:hover, .workmap__place--mirsee:focus-within, .workmap__pin--mirsee:hover) .workmap__pin--mirsee .workmap__dot { transform: scale(var(--dot-on)); }
+.workmap:has(.workmap__place--mirsee:hover, .workmap__place--mirsee:focus-within, .workmap__pin--mirsee:hover) .workmap__pin--mirsee .workmap__label { opacity: 1; }
+.workmap:has(.workmap__place--mirsee:hover, .workmap__place--mirsee:focus-within, .workmap__pin--mirsee:hover) .workmap__place--mirsee { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+@media (min-width: 60rem) {
+  .workmap__wrap { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; gap: 3rem; }
+}
+/* Phones: the map is small, so pins and labels scale up to stay readable */
+@media (max-width: 40rem) {
+  .workmap__svg { --dot: 1.8; --dot-on: 2.6; }
+  .workmap__label { font-size: 46px; stroke-width: 12px; }
+}
+
+@supports (animation-timeline: view()) {
+  .workmap { view-timeline-name: --workmap; }
+  .workmap__reveal {
+    animation: workmap-draw linear both;
+    animation-timeline: --workmap;
+    animation-range: entry 15% entry 90%;
+  }
+}
+@keyframes workmap-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to   { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+/* Home map tabs ("Where I've worked" / "Where I've been"): the pills reuse
+   .tl-filter; the panels switch with :has(), no JavaScript. */
+.maptabs { margin-top: 1.25rem; }
+.workmap:has(#maptab-travel:checked) .maptabs__panel--work,
+.workmap:not(:has(#maptab-travel:checked)) .maptabs__panel--travel { display: none; }
+
+/* "Where I've been": Leaflet map with OpenStreetMap tiles, loaded by
+   assets/js/travel-map.js only once the tab is opened. Leaflet's own CSS
+   is added after this file, so overrides here are scoped under .travel__map. */
+.travel { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.travel__map {
+  height: clamp(20rem, 60vh, 34rem);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--rule) 40%, var(--paper));
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.travel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+}
+.travel__go {
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.travel__go:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.travel__name { font-weight: 650; }
+.travel__note { color: var(--muted); font-size: var(--step--1); }
+
+/* Shared Leaflet styling for both Home maps (.map-live is added by
+   home-maps.js). Leaflet's own CSS loads after this file, so overrides are
+   scoped under .map-live to win. */
+.map-live.leaflet-container { font-family: var(--font); background: color-mix(in srgb, var(--rule) 40%, var(--paper)); }
+.map-live .leaflet-popup-content-wrapper,
+.map-live .leaflet-popup-tip { background: var(--paper); color: var(--ink); box-shadow: 0 4px 18px color-mix(in srgb, var(--ink) 25%, transparent); }
+.map-live .leaflet-popup-content { margin: 0.8rem 1rem; max-width: 16rem; }
+.map-live .leaflet-popup-close-button { color: var(--muted); }
+.map-live .leaflet-popup-content p.map-pop__name { margin: 0 0 0.2rem; font-weight: 650; font-size: var(--step-0); }
+.map-live .leaflet-popup-content p.map-pop__note { margin: 0 0 0.35rem; color: var(--muted); font-size: var(--step--1); line-height: 1.45; }
+.map-live .map-pop__link { display: block; color: var(--accent); font-size: var(--step--1); line-height: 1.4; }
+.map-live .leaflet-tooltip { background: var(--paper); color: var(--ink); border-color: var(--rule); font-weight: 650; box-shadow: none; }
+.map-live .leaflet-tooltip-top::before { border-top-color: var(--rule); }
+.map-live .leaflet-bar a { background: var(--paper); color: var(--ink); border-color: var(--rule); }
+.map-live .leaflet-bar a:hover { background: color-mix(in srgb, var(--rule) 50%, var(--paper)); }
+.map-live .leaflet-control-attribution { background: color-mix(in srgb, var(--paper) 85%, transparent); color: var(--muted); }
+.map-live .leaflet-control-attribution a { color: var(--accent); }
+
+/* Pins: Leaflet moves the outer element, so the inner dot does the growing */
+.mapdot { background: none; border: 0; }
+.mapdot__dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--paper);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 35%, transparent);
+  transition: transform 0.2s ease;
+}
+.mapdot:hover .mapdot__dot,
+.mapdot.is-on .mapdot__dot { transform: scale(1.35); }
+.mapdot--upcoming .mapdot__dot { background: var(--paper); border-color: var(--accent); }
+/* Where I am now: bigger, with an ink ring and a slow pulse */
+.mapdot--now .mapdot__dot { position: relative; box-shadow: 0 0 0 2px var(--ink), 0 1px 6px color-mix(in srgb, var(--ink) 40%, transparent); }
+.mapdot--now .mapdot__dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: workmap-pulse 2.4s ease-out infinite;
+}
+/* The work route: dotted, slowly marching (reduced motion stops it) */
+.map-route {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 1 9;
+  stroke-linecap: round;
+  animation: map-march 1.4s linear infinite;
+}
+@keyframes map-march { to { stroke-dashoffset: -20; } }
+
+/* Job colours: list swatches, route legs and arrows (set by home-maps.js) */
+.workmap__role--tsolum, .map-route--tsolum, .maparrow--tsolum, .map-pop__link--tsolum { --job: var(--job-tsolum); }
+.workmap__role--kelowna, .map-route--kelowna, .maparrow--kelowna, .map-pop__link--kelowna { --job: var(--job-kelowna); }
+.workmap__role--yukon, .map-route--yukon, .maparrow--yukon, .map-pop__link--yukon { --job: var(--job-yukon); }
+.workmap__role--eccc, .map-route--eccc, .maparrow--eccc, .map-pop__link--eccc { --job: var(--job-eccc); }
+.workmap__role--raze, .map-route--raze, .maparrow--raze, .map-pop__link--raze { --job: var(--job-raze); }
+.workmap__role--geobc, .map-route--geobc, .maparrow--geobc, .map-pop__link--geobc { --job: var(--job-geobc); }
+.workmap__role--mirsee, .map-route--mirsee, .maparrow--mirsee, .map-pop__link--mirsee { --job: var(--job-mirsee); }
+.workmap__role { grid-template-columns: auto minmax(0, 1fr); column-gap: 0.45rem; }
+.workmap__role::before {
+  content: "";
+  grid-row: 1 / span 2;
+  width: 0.6rem;
+  aspect-ratio: 1;
+  margin-top: 0.4em;
+  border-radius: 50%;
+  background: var(--job, var(--accent));
+}
+.workmap__org { grid-column: 2; }
+.map-route { stroke: var(--job, var(--accent)); }
+.mapdot__dot { background: conic-gradient(var(--c1, var(--accent)) 0 50%, var(--c2, var(--c1, var(--accent))) 0); }
+.mapdot--upcoming .mapdot__dot { background: var(--paper); border-color: var(--c1, var(--accent)); }
+.mapdot--now .mapdot__dot::after { border-color: var(--c1, var(--accent)); }
+.maparrow { background: none; border: 0; }
+.maparrow__head {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--job, var(--accent));
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 28% 50%);
+  transform: rotate(var(--angle, 0deg));
+}
+.map-pop__link { display: flex; align-items: baseline; gap: 0.4rem; }
+.map-pop__link::before { content: ""; flex: none; width: 0.55rem; aspect-ratio: 1; border-radius: 50%; background: var(--job, var(--accent)); }
+
+/* Home marker (house) and the map keys under each map */
+.maphome { background: none; border: 0; }
+.maphome svg, .maplegend__home { display: block; width: 100%; height: 100%; }
+.maphome rect, .maplegend__home rect { fill: var(--ink); }
+.maphome path, .maplegend__home path { fill: var(--paper); }
+.maphome svg { filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--ink) 35%, transparent)); }
+.maphome__badge { position: relative; display: block; width: 100%; height: 100%; }
+.maphome--badge svg { width: 24px; height: 24px; }
+.maphome__line {
+  position: absolute;
+  left: 27px;
+  right: 12px;
+  top: 50%;
+  border-top: 2px dashed var(--ink);
+  translate: 0 -1px;
+}
+/* The work pin at home gets the house's colour as its border */
+.mapdot--home .mapdot__dot { border-color: var(--ink); }
+.maplegend__homeline { flex: none; width: 1rem; margin: 0 -0.3rem; border-top: 2px dashed var(--muted); }
+.maplegend .maplegend__dot--home { background: var(--job-tsolum); border-color: var(--ink); box-shadow: none; }
+
+.maplegend {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.maplegend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.maplegend__home { width: 1.2rem; height: 1.2rem; flex: none; }
+.maplegend__dot {
+  flex: none;
+  width: 0.95rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--muted);
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.maplegend__dot--now { width: 1.2rem; box-shadow: 0 0 0 2px var(--ink); }
+.maplegend__route {
+  position: relative;
+  flex: none;
+  width: 2.4rem;
+  height: 2px;
+  margin-right: 0.35rem;
+  background: repeating-linear-gradient(to right, var(--muted) 0 3px, transparent 3px 8px);
+}
+.maplegend__route::after {
+  content: "";
+  position: absolute;
+  right: -0.4rem;
+  top: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  translate: 0 -50%;
+  background: var(--muted);
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 28% 50%);
+}
+/* With the SVG fallback the live map isn't there yet; the key still shows */
+.workmap__map .maplegend { margin-top: 0.9rem; }
+
+/* Work map: once Leaflet is live, it replaces the drawn SVG */
+.workmap__map.is-live .workmap__svg { display: none; }
+.workmap__live {
+  height: clamp(20rem, 60vh, 32rem);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.workmap__place.is-on { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+@media (min-width: 60rem) {
+  .travel { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; }
+  .travel__list { max-height: clamp(20rem, 60vh, 34rem); overflow-y: auto; }
+}
+/* OpenStreetMap tiles are light; dark mode turns them into a dark map. */
+@media (prefers-color-scheme: dark) {
+  .map-live .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.85); }
+}
+
+/* Work page: a job linked from the map gets a highlighted card */
+/* A job linked from the Home map lands roughly centred: the gap above it
+   is half the screen minus half a typical card (~36rem), never under 2rem,
+   so tall cards and phones still show the card's top. */
+.tl__item { scroll-margin-top: max(2rem, calc(50svh - 18rem)); }
+/* Work page: arriving from a Home map link, open straight at the job (under
+   the cross-page fade) instead of smooth-scrolling down from the top. */
+html:has(.tl) { scroll-behavior: auto; }
+.tl__item:target > .role { border-color: var(--accent); }
+/* Arriving from a map link: the card glows briefly (motion setting permitting) */
+@media (prefers-reduced-motion: no-preference) {
+  .tl__item:target > .role { animation: role-arrive 1.8s ease-out 0.3s both; }
+}
+@keyframes role-arrive {
+  from { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent); }
+  to   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+/* ---------------------------------------------------------------
+   Motion preferences
+---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Featured-project carousel (Projects page). Reuses .slider for the
+   radios, dots and arrows; each slide is a big .feature card with a
+   photo beside the description. Slides that aren't showing are
+   hidden so keyboard focus can't land on their links off-screen.
+---------------------------------------------------------------- */
+.slider--feature { margin-top: 1.5rem; }
+.slider--feature .slider__viewport { border-radius: 16px; }
+.slider--feature .slider__slide {
+  visibility: hidden;
+  transition: visibility 0s 0.35s;
+}
+.slider--feature .slider__input:nth-of-type(1):checked ~ .slider__viewport .slider__slide:nth-child(1),
+.slider--feature .slider__input:nth-of-type(2):checked ~ .slider__viewport .slider__slide:nth-child(2),
+.slider--feature .slider__input:nth-of-type(3):checked ~ .slider__viewport .slider__slide:nth-child(3),
+.slider--feature .slider__input:nth-of-type(4):checked ~ .slider__viewport .slider__slide:nth-child(4),
+.slider--feature .slider__input:nth-of-type(5):checked ~ .slider__viewport .slider__slide:nth-child(5),
+.slider--feature .slider__input:nth-of-type(6):checked ~ .slider__viewport .slider__slide:nth-child(6) {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.feature {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--rule) 22%, var(--paper));
+}
+.feature > .feature__art { margin: 0; border-radius: 0; }
+.feature__body {
+  display: grid;
+  gap: 0.85rem;
+  align-content: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.feature__year { color: var(--muted); font-size: var(--step--1); }
+.feature__title { font-size: var(--step-2); font-weight: 700; line-height: 1.15; }
+.feature__title a { color: inherit; text-decoration: none; }
+.feature__title a:hover { color: var(--accent); }
+.feature__text { color: var(--muted); max-width: var(--measure); }
+.feature__more { font-weight: 600; }
+
+@media (min-width: 52rem) {
+  .feature {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    min-height: 26rem;
+  }
+  .feature > .feature__art { aspect-ratio: auto; height: 100%; }
+}
+
+/* More projects: one list per category */
+.subhead + .projects { margin-top: 1rem; }
+
+/* ---------------------------------------------------------------
+   Chapters (long project pages). The page scrolls as normal; a sticky,
+   numbered bar under the intro jumps to each .chapter (smooth scroll
+   comes from html { scroll-behavior }) and highlights the chapter
+   you're reading. The highlight is CSS-only: each chapter is a view
+   timeline, and its bar link runs a "lit" animation while the chapter
+   crosses a line 35% down the screen. Browsers without scroll-driven
+   animations light the last link clicked instead (:target).
+   Up to 12 chapters (add nth rules to go further).
+---------------------------------------------------------------- */
+.steps {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem var(--gutter);
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.steps__list {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  padding: 0.15rem;
+  margin: 0;
+}
+.steps__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+.steps__list a:hover { color: var(--accent); }
+.steps__n {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phones: numbers only, so the bar stays one or two short rows. Labels stay for screen readers, and
+   each chapter's own "Chapter i of n" line names where you are. */
+@media (max-width: 47.99rem) {
+  .steps { align-items: flex-start; }
+  .steps__list { gap: 0.2rem; }
+  .steps__list a { padding: 0.1rem; }
+  .steps__n { width: 1.85rem; }
+  .steps__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.chapter { scroll-margin-top: 5.5rem; }
+.chapter:first-of-type { border-top: 0; }
+/* Room for the last chapter to reach the top, so its link can scroll to it and light up */
+.chapter:last-of-type { min-height: 65vh; }
+.chapter__count { color: var(--muted); font-size: var(--step--1); margin-bottom: 0.35rem; }
+
+@keyframes step-lit {
+  from, to {
+    color: var(--ink);
+    border-color: var(--rule);
+    background: color-mix(in srgb, var(--rule) 30%, var(--paper));
+  }
+}
+@keyframes step-n-lit {
+  from, to { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+}
+
+@supports (timeline-scope: none) and (animation-timeline: view()) {
+  main:has(.chapters) { timeline-scope: --ch1, --ch2, --ch3, --ch4, --ch5, --ch6, --ch7, --ch8, --ch9, --ch10, --ch11, --ch12; }
+  .chapter:nth-of-type(1) { view-timeline-name: --ch1; }
+  .chapter:nth-of-type(2) { view-timeline-name: --ch2; }
+  .chapter:nth-of-type(3) { view-timeline-name: --ch3; }
+  .chapter:nth-of-type(4) { view-timeline-name: --ch4; }
+  .chapter:nth-of-type(5) { view-timeline-name: --ch5; }
+  .chapter:nth-of-type(6) { view-timeline-name: --ch6; }
+  .chapter:nth-of-type(7) { view-timeline-name: --ch7; }
+  .chapter:nth-of-type(8) { view-timeline-name: --ch8; }
+  .chapter:nth-of-type(9) { view-timeline-name: --ch9; }
+  .chapter:nth-of-type(10) { view-timeline-name: --ch10; }
+  .chapter:nth-of-type(11) { view-timeline-name: --ch11; }
+  .chapter:nth-of-type(12) { view-timeline-name: --ch12; }
+  /* !important: the reduced-motion rule turns all animations off, but
+     tracking where you are on the page isn't motion, so keep it. */
+  .steps__list a,
+  .steps__list .steps__n {
+    animation-name: step-lit !important;
+    animation-duration: 1ms !important; /* any value; the timeline drives it */
+    animation-timing-function: linear !important;
+    animation-fill-mode: none !important;
+    animation-range: cover 65vh cover calc(100% - 35vh) !important;
+  }
+  .steps__list .steps__n { animation-name: step-n-lit !important; }
+  /* Chapter 1 is lit from the top of the page */
+  .steps__list li:first-child a,
+  .steps__list li:first-child .steps__n { animation-range: cover 0% cover calc(100% - 35vh) !important; }
+  .steps__list li:nth-child(1) a, .steps__list li:nth-child(1) .steps__n { animation-timeline: --ch1 !important; }
+  .steps__list li:nth-child(2) a, .steps__list li:nth-child(2) .steps__n { animation-timeline: --ch2 !important; }
+  .steps__list li:nth-child(3) a, .steps__list li:nth-child(3) .steps__n { animation-timeline: --ch3 !important; }
+  .steps__list li:nth-child(4) a, .steps__list li:nth-child(4) .steps__n { animation-timeline: --ch4 !important; }
+  .steps__list li:nth-child(5) a, .steps__list li:nth-child(5) .steps__n { animation-timeline: --ch5 !important; }
+  .steps__list li:nth-child(6) a, .steps__list li:nth-child(6) .steps__n { animation-timeline: --ch6 !important; }
+  .steps__list li:nth-child(7) a, .steps__list li:nth-child(7) .steps__n { animation-timeline: --ch7 !important; }
+  .steps__list li:nth-child(8) a, .steps__list li:nth-child(8) .steps__n { animation-timeline: --ch8 !important; }
+  .steps__list li:nth-child(9) a, .steps__list li:nth-child(9) .steps__n { animation-timeline: --ch9 !important; }
+  .steps__list li:nth-child(10) a, .steps__list li:nth-child(10) .steps__n { animation-timeline: --ch10 !important; }
+  .steps__list li:nth-child(11) a, .steps__list li:nth-child(11) .steps__n { animation-timeline: --ch11 !important; }
+  .steps__list li:nth-child(12) a, .steps__list li:nth-child(12) .steps__n { animation-timeline: --ch12; }
+}
+
+@supports not ((timeline-scope: none) and (animation-timeline: view())) {
+  main:has(.chapter:nth-of-type(1):target) .steps__list li:nth-child(1) a,
+  main:has(.chapter:nth-of-type(2):target) .steps__list li:nth-child(2) a,
+  main:has(.chapter:nth-of-type(3):target) .steps__list li:nth-child(3) a,
+  main:has(.chapter:nth-of-type(4):target) .steps__list li:nth-child(4) a,
+  main:has(.chapter:nth-of-type(5):target) .steps__list li:nth-child(5) a,
+  main:has(.chapter:nth-of-type(6):target) .steps__list li:nth-child(6) a,
+  main:has(.chapter:nth-of-type(7):target) .steps__list li:nth-child(7) a,
+  main:has(.chapter:nth-of-type(8):target) .steps__list li:nth-child(8) a,
+  main:has(.chapter:nth-of-type(9):target) .steps__list li:nth-child(9) a,
+  main:has(.chapter:nth-of-type(10):target) .steps__list li:nth-child(10) a,
+  main:has(.chapter:nth-of-type(11):target) .steps__list li:nth-child(11) a,
+  main:has(.chapter:nth-of-type(12):target) .steps__list li:nth-child(12) a {
+    color: var(--ink);
+    border-color: var(--rule);
+    background: color-mix(in srgb, var(--rule) 30%, var(--paper));
+  }
+  main:has(.chapter:nth-of-type(1):target) .steps__list li:nth-child(1) .steps__n,
+  main:has(.chapter:nth-of-type(2):target) .steps__list li:nth-child(2) .steps__n,
+  main:has(.chapter:nth-of-type(3):target) .steps__list li:nth-child(3) .steps__n,
+  main:has(.chapter:nth-of-type(4):target) .steps__list li:nth-child(4) .steps__n,
+  main:has(.chapter:nth-of-type(5):target) .steps__list li:nth-child(5) .steps__n,
+  main:has(.chapter:nth-of-type(6):target) .steps__list li:nth-child(6) .steps__n,
+  main:has(.chapter:nth-of-type(7):target) .steps__list li:nth-child(7) .steps__n,
+  main:has(.chapter:nth-of-type(8):target) .steps__list li:nth-child(8) .steps__n,
+  main:has(.chapter:nth-of-type(9):target) .steps__list li:nth-child(9) .steps__n,
+  main:has(.chapter:nth-of-type(10):target) .steps__list li:nth-child(10) .steps__n,
+  main:has(.chapter:nth-of-type(11):target) .steps__list li:nth-child(11) .steps__n,
+  main:has(.chapter:nth-of-type(12):target) .steps__list li:nth-child(12) .steps__n {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@media print {
+  .steps { display: none; }
+  .chapter:last-of-type { min-height: 0; }
+}
+
+/* ---------------------------------------------------------------
+   ROB 3D model (projects/rob.html, Hardware). assets/js/rob-model.js
+   draws the robot into .bot__view with three.js; the pills are radios
+   it listens to, and :has() shows the matching note. Without JS (or
+   WebGL) the still image stays and the pills just switch the notes.
+---------------------------------------------------------------- */
+.bot {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 56rem) {
+  .bot { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+}
+.bot__view {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 36rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--paper) 55%, var(--rule)), var(--paper) 72%);
+}
+.bot__poster,
+.bot__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.bot__canvas { display: block; touch-action: pan-y; cursor: grab; }
+.bot__canvas:active { cursor: grabbing; }
+.bot__canvas.is-pointing { cursor: pointer; }
+.bot.is-live .bot__poster { display: none; }
+
+.bot__picker { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.bot__input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.bot__pick {
+  font-size: var(--step--1);
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.bot__pick:hover { border-color: var(--accent); color: var(--accent); }
+.bot__input:checked + .bot__pick { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.bot__input:focus-visible + .bot__pick { outline: 3px solid var(--mark); outline-offset: 2px; }
+.bot__hint { color: var(--muted); font-size: var(--step--1); margin-top: 1rem; }
+.bot__notes { margin-top: 1rem; }
+.bot:has(#bot-arms:checked) .bot__note:not(.bot__note--arms),
+.bot:has(#bot-base:checked) .bot__note:not(.bot__note--base),
+.bot:has(#bot-eyes:checked) .bot__note:not(.bot__note--eyes),
+.bot:has(#bot-brain:checked) .bot__note:not(.bot__note--brain) { display: none; }
+@media print { .bot__canvas { display: none; } .bot.is-live .bot__poster { display: block; } }
+
+/* ---------------------------------------------------------------
+   Posts: the "Lately" highlight on About, the posts list
+   (posts.html) and a post page (posts/*.html).
+---------------------------------------------------------------- */
+.lately__post { margin-top: 1.75rem; }
+.lately__all { margin-top: 1.5rem; }
+
+/* A quiet pill-shaped link, for "see all" style actions */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.scene .button { background: color-mix(in srgb, var(--scene-base) 62%, transparent); text-shadow: none; }
+.button:hover { border-color: var(--accent); color: var(--accent); }
+
+.posts { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 1rem; max-width: 48rem; }
+.post { position: relative; }
+.post .art { margin-bottom: 0; }
+.post__link { color: inherit; text-decoration: none; }
+.post__link::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.post:hover { border-color: var(--accent); }
+.post:hover .post__link { color: var(--accent); }
+.post:has(.post__link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.post__link:focus-visible { outline: none; }
+
+.post-page__date { color: var(--muted); font-size: var(--step--1); }
+.post-page .prose .subhead { margin-top: 1.5rem; }
+@media (max-width: 40rem) {
+  .post { grid-template-columns: minmax(0, 1fr); row-gap: 0.85rem; }
+}
+
+/* Post page: a large lead photo under the title, then text across the
+   full page width with photos centred in line and captions under them.
+   (Posts are the one place body text goes past --measure, by request.) */
+.post-page__lead { margin: 1.75rem auto 0; max-width: 60rem; }
+.post-page__lead img,
+.post-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+}
+.post-page__body { margin-top: 2rem; max-width: none; }
+.post-fig {
+  margin: 0.75rem 0;
+  display: grid;
+  gap: 0.5rem;
+  justify-self: center;
+  width: 100%;
+  max-width: 48rem;
+}
+.post-fig--tall { max-width: 26rem; }
+.post-fig--small { max-width: 469px; }
+.post-fig figcaption { color: var(--muted); font-size: var(--step--1); text-align: center; }

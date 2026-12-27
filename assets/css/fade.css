@@ -1,0 +1,9 @@
+/* Cross-page fade between Home and Work (e.g. a job link on the Home map
+   to its card on the Work page). Linked only from index.html and work.html:
+   both pages must opt in for the browser to fade between them. No
+   JavaScript; browsers without view transitions just switch pages. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.8s; animation-timing-function: ease; }
+}

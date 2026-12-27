@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Projects · Cain Tipton</title>
+  <meta name="description" content="Projects by Cain Tipton.">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=49">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="top__home" href="index.html" aria-label="Home">CT</a>
+    <nav aria-label="Pages">
+      <ul class="top__nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="school.html">School</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="work.html">Work</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="page-title">
+      <h1 class="section__title" id="page-title">Projects</h1>
+      <p class="section__intro">Featured work gets a full page; everything else is below.</p>
+    </section>
+    <section class="section" id="featured" aria-labelledby="featured-title">
+      <h2 class="section__title" id="featured-title">Featured</h2>
+      <div class="slider slider--feature" role="group" aria-labelledby="featured-title">
+        <input class="slider__input" type="radio" name="feature" id="feat-1" aria-label="Project 1 of 3: ROB" checked>
+        <input class="slider__input" type="radio" name="feature" id="feat-2" aria-label="Project 2 of 3: DIY 3D scanner">
+        <input class="slider__input" type="radio" name="feature" id="feat-3" aria-label="Project 3 of 3: Card stat reader">
+        <div class="slider__viewport">
+          <ul class="slider__track">
+            <li class="card feature slider__slide">
+              <div class="art art--photo feature__art"><img src="assets/img/projects/rob/laundry-floor.webp" alt="Overhead view of the robot on a wooden floor next to piles of clothes" width="1200" height="900" loading="lazy"></div>
+              <div class="feature__body">
+                <p class="feature__year">2026</p>
+                <h3 class="feature__title"><a href="projects/rob.html">ROB</a></h3>
+                <p class="feature__text">A home robot that finds laundry, picks it up and puts it away. It drives over to a pile, then an ACT policy trained on my own teleoperated demonstrations does the picking.</p>
+                <ul class="stack" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>LeRobot</li><li>ZeroMQ</li><li>Linux</li></ul>
+                <p><a class="feature__more" href="projects/rob.html">Read about ROB <span aria-hidden="true">→</span></a></p>
+              </div>
+            </li>
+            <li class="card feature slider__slide">
+              <div class="art art--photo feature__art"><img src="assets/img/projects/scanner/turntable-side.webp" alt="The scanner from the side with a mug on the turntable, showing the ring gear and pinion" width="1200" height="900" loading="lazy"></div>
+              <div class="feature__body">
+                <p class="feature__year">2026</p>
+                <h3 class="feature__title"><a href="projects/3d-scanner.html">DIY 3D scanner</a></h3>
+                <p class="feature__text">A turntable 3D scanner built from spare robot parts. Put an object on the clear turntable and get back a textured, colour 3D model a few minutes later.</p>
+                <ul class="stack" aria-label="Built with"><li>Python</li><li>RealSense</li><li>OpenCV</li><li>Feetech servos</li><li>pytest</li></ul>
+                <p><a class="feature__more" href="projects/3d-scanner.html">Read about DIY 3D scanner <span aria-hidden="true">→</span></a></p>
+              </div>
+            </li>
+            <li class="card feature slider__slide">
+              <div class="art art--photo feature__art"><img src="assets/img/projects/card-reader/pipeline.webp" alt="Pipeline diagram: gather a card dataset, annotate it, export images and labels, split into train, validation and test sets, train a YOLOv8n model with Ultralytics, export it to .rpk, quantize it for the Sony IMX500, run it on a Raspberry Pi to detect cards, read the text with Tesseract OCR, then pull the card's data from an API and show its stats" width="1200" height="900" loading="lazy"></div>
+              <div class="feature__body">
+                <p class="feature__year">2025</p>
+                <h3 class="feature__title"><a href="projects/card-reader.html">Card stat reader</a></h3>
+                <p class="feature__text">Point a camera at a Pokémon card and get its live stats. A YOLOv8n detector runs on the camera itself, then Tesseract OCR on a Raspberry Pi reads the card's text.</p>
+                <ul class="stack" aria-label="Built with"><li>Python</li><li>YOLOv8n</li><li>Tesseract</li><li>Raspberry Pi 5</li><li>Sony IMX500</li></ul>
+                <p><a class="feature__more" href="projects/card-reader.html">Read about Card stat reader <span aria-hidden="true">→</span></a></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="slider__dots">
+          <label for="feat-1"><span class="visually-hidden">ROB</span></label>
+          <label for="feat-2"><span class="visually-hidden">DIY 3D scanner</span></label>
+          <label for="feat-3"><span class="visually-hidden">Card stat reader</span></label>
+        </div>
+        <div class="slider__arrows slider__arrows--prev">
+          <span class="slider__btn" aria-hidden="true">←</span>
+          <label class="slider__btn" for="feat-1" aria-hidden="true">←</label>
+          <label class="slider__btn" for="feat-2" aria-hidden="true">←</label>
+        </div>
+        <div class="slider__arrows slider__arrows--next">
+          <label class="slider__btn" for="feat-2" aria-hidden="true">→</label>
+          <label class="slider__btn" for="feat-3" aria-hidden="true">→</label>
+          <span class="slider__btn" aria-hidden="true">→</span>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="more" aria-labelledby="more-title">
+      <h2 class="section__title" id="more-title">More projects</h2>
+      <p class="section__intro">Grouped by what they are. Open one to read more.</p>
+      <h3 class="subhead" id="cat-robotics">Robotics and vision</h3>
+      <div class="projects" role="group" aria-labelledby="cat-robotics">
+        <details class="project">
+          <summary>
+            <span class="project__name">AUV perception</span>
+            <span class="project__line">Detection and mapping for UBCO Marine Robotics' competition underwater robot.</span>
+            <span class="project__year">2026</span>
+          </summary>
+          <div class="project__body">
+            <p>Fixed post-processing bugs in <code>detmodel_test.py</code> so the gate-detection model segments the gate cleanly, which the AUV needs to drive through it. Now combining the existing point-cloud detection with SLAM for mapping, and designing the multi-sensor fusion for navigation.</p>
+            <ul class="stack" aria-label="Built with"><li>ROS 2</li><li>PyTorch</li><li>ONNX</li><li>PCL</li><li>C++</li></ul>
+            <p class="project__links"><a href="https://github.com/EldonT123/okmr_auv" target="_blank" rel="noopener noreferrer">Source on GitHub</a> <a href="https://okmarinerobotics.com" target="_blank" rel="noopener noreferrer">Team site</a></p>
+          </div>
+        </details>
+      </div>
+      <h3 class="subhead" id="cat-software">Software and web apps</h3>
+      <div class="projects" role="group" aria-labelledby="cat-software">
+        <details class="project" id="weather-tracker">
+          <summary>
+            <span class="project__name">Weather hazard tracker</span>
+            <span class="project__line">Forecasters draw, store and search past extreme-weather events on a map.</span>
+            <span class="project__year">2025</span>
+          </summary>
+          <div class="project__body">
+            <p>Built at Environment and Climate Change Canada to replace an Excel workflow. Forecasters draw an event's affected area as a polygon, tag its hazard type, severity and evidence, then search and edit past events by type, keyword, contributor and date. It imports GeoJSON, KML, CSV and Shapefiles and ships as a Windows desktop app.</p>
+            <ul class="stack" aria-label="Built with"><li>React</li><li>Leaflet</li><li>Node.js</li><li>Express</li><li>Electron</li></ul>
+            <p class="project__links"><a href="https://github.com/EldonT123/Weatther-Hazard-Tracker" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project__name">Briefing slide updater</span>
+            <span class="project__line">Downloads weather images and data and rebuilds a PowerPoint every day.</span>
+            <span class="project__year">2025</span>
+          </summary>
+          <div class="project__body">
+            <p>Written at Environment and Climate Change Canada and packaged as an executable so it runs without a Python install.</p>
+            <ul class="stack" aria-label="Built with"><li>Python</li></ul>
+            <p class="project__links"><a href="https://github.com/EldonT123/Automatic-Powerpoint-Updater" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project__name">BS Reviews</span>
+            <span class="project__line">A team-built movie review site with search and reviews.</span>
+            <span class="project__year">2025</span>
+          </summary>
+          <div class="project__body">
+            <p>A term-long software engineering project: FastAPI backend, Next.js frontend and CSV files instead of a database. I designed the landing page and wrote unit and integration tests for search.</p>
+            <ul class="stack" aria-label="Built with"><li>FastAPI</li><li>Next.js</li><li>pytest</li><li>Docker</li></ul>
+            <p class="project__links"><a href="https://github.com/EldonT123/BS_Reviews" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project__name">Online grocery store</span>
+            <span class="project__line">An e-commerce site with logins, a cart and admin tools.</span>
+            <span class="project__year">2025</span>
+          </summary>
+          <div class="project__body">
+            <p>Built for a database systems course on Node.js and Express, with transactional order processing and the whole stack running in Docker.</p>
+            <ul class="stack" aria-label="Built with"><li>Node.js</li><li>Express</li><li>SQL</li><li>Docker</li></ul>
+            <p class="project__links"><a href="https://github.com/EldonT123/Database_Enabled_Shopping_Site" target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>
+          </div>
+        </details>
+      </div>
+      <h3 class="subhead" id="cat-gis">GIS and spatial analysis</h3>
+      <div class="projects" role="group" aria-labelledby="cat-gis">
+        <details class="project">
+          <summary>
+            <span class="project__name">Warehouse siting, San Francisco</span>
+            <span class="project__line">Where to put new warehouses to win 70% of the market.</span>
+            <span class="project__year">2026</span>
+          </summary>
+          <div class="project__body">
+            <p>ArcGIS Pro location-allocation (Maximize Market Share) using population-weighted census centroids, competing against existing stores. [To fill in: confirm 11 of 16 candidates, or 10 of 20+]</p>
+            <ul class="stack" aria-label="Built with"><li>ArcGIS Pro</li><li>Network Analyst</li></ul>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project__name">Animal overpass, Jasper</span>
+            <span class="project__line">Where a wildlife overpass on Highway 16 would help animals most.</span>
+            <span class="project__year">[To fill in: year]</span>
+          </summary>
+          <div class="project__body">
+            <p>Ten rasters, including land cover, elevation and distance to people, reclassified to a 1–100 scale and weighted into one resistance surface, then least-cost paths between habitat patches.</p>
+            <ul class="stack" aria-label="Built with"><li>ArcGIS Pro</li><li>Raster analysis</li><li>Least-cost paths</li></ul>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <span class="project__name">Okanagan wildfire patterns</span>
+            <span class="project__line">How human-caused and lightning-caused fires cluster differently.</span>
+            <span class="project__year">[To fill in: year]</span>
+          </summary>
+          <div class="project__body">
+            <p>Mean centres, Ripley's K, kernel density hotspots and Moran's I on Okanagan fire data. [To fill in: confirm 2018 only, or 2008–2018]</p>
+            <ul class="stack" aria-label="Built with"><li>ArcGIS Pro</li><li>Spatial statistics</li></ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Cain Tipton. Built by hand, served without trackers.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>About · Cain Tipton</title>
+  <meta name="description" content="About Cain Tipton: earth science and computer science student at UBC Okanagan, climber, gamer, anime fan and collector.">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=49">
+</head>
+<body class="scenic">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="top__home" href="index.html" aria-label="Home">CT</a>
+    <nav aria-label="Pages">
+      <ul class="top__nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="school.html">School</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="work.html">Work</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section scene scene--valley" id="story" aria-labelledby="page-title">
+      <h1 class="section__title" id="page-title">About</h1>
+      <p class="section__intro">Hi, I'm Cain.</p>
+
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>I'm a student at the University of British Columbia's Okanagan campus, studying Earth &amp;
+          Environmental Science and Computer Science with a concentration in software engineering.</p>
+          <p>I came to UBC for earth science and found computer science along the way, through
+          electives and clubs. The <a href="school.html">School page</a> has the longer story and
+          every course I've taken.</p>
+          <p>Since then I've built full-stack apps and automated data pipelines at Environment and
+          Climate Change Canada, and I was the sole ML lead at Raze Defence, an early-stage startup,
+          shipping work across the whole development cycle with no framework to follow.</p>
+          <p>I work mostly in Python and JavaScript, plus C++ for robotics.</p>
+        </div>
+
+        <aside class="card" aria-label="At a glance">
+          <div class="art art--photo"><img src="assets/img/about/field-work.webp" alt="Cain in a cap and rain jacket beside a truck bed full of field gear, including wooden stakes and a metal detector" width="1200" height="900"></div>
+          <dl class="facts facts--card">
+            <div><dt>Studying</dt><dd>Earth &amp; Environmental Science and Computer Science</dd></div>
+            <div><dt>Campus</dt><dd>UBC Okanagan</dd></div>
+            <div><dt>Languages</dt><dd>Python, JavaScript, C++</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section scene scene--meadow" id="lately" aria-labelledby="lately-title">
+      <h2 class="section__title" id="lately-title">Lately</h2>
+      <p class="section__intro">What I've been up to recently.</p>
+
+      <article class="card feature lately__post">
+        <div class="art art--photo feature__art"><img src="assets/img/posts/laptop-repair/holding-screen.webp" alt="Me in a headlamp and black gloves, holding up my laptop's screen, with the rest of the laptop taken apart on a repair mat in front of me" width="1200" height="900" loading="lazy"></div>
+        <div class="feature__body">
+          <p class="feature__year"><time datetime="2026-12">December 2026</time></p>
+          <h3 class="feature__title"><a href="posts/laptop-repair.html">Fixing my laptop's hinge, again</a></h3>
+          <p class="feature__text">The same hinge on my ThinkBook broke for the second time, a week before
+          Christmas and a few weeks before moving to Cambridge. This time I fixed it myself, with
+          guitar picks, epoxy and a bit more electrical tape than before.</p>
+          <p><a class="feature__more" href="posts/laptop-repair.html">Read the post <span aria-hidden="true">→</span></a></p>
+        </div>
+      </article>
+
+      <p class="lately__all"><a class="button" href="posts.html">See all posts <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="section scene scene--alpine-lake" id="favourites" aria-labelledby="entertainment">
+      <h2 class="section__title" id="entertainment">My entertainment</h2>
+      <div class="split split--even split--spaced">
+        <div>
+          <h3 class="subhead" id="games">Games I keep coming back to</h3>
+          <div class="slider" role="group" aria-labelledby="games">
+            <input class="slider__input" type="radio" name="game" id="game-1" aria-label="Game 1 of 5: Star Wars Battlefront II" checked>
+            <input class="slider__input" type="radio" name="game" id="game-2" aria-label="Game 2 of 5: Star Wars: Empire at War">
+            <input class="slider__input" type="radio" name="game" id="game-3" aria-label="Game 3 of 5: Minecraft">
+            <input class="slider__input" type="radio" name="game" id="game-4" aria-label="Game 4 of 5: Shattered Pixel Dungeon">
+            <input class="slider__input" type="radio" name="game" id="game-5" aria-label="Game 5 of 5: Pokémon GO">
+            <div class="slider__viewport">
+              <ul class="slider__track">
+              <li class="card card--media slider__slide">
+                <div class="art art--square"><img src="assets/img/games/battlefront-2.webp" alt="Star Wars Battlefront II cover art" width="480" height="480" loading="lazy" decoding="async"></div>
+                <div class="card__body">
+                  <p class="card__title">Star Wars Battlefront II</p>
+                  <p class="card__text">The 2017 one, played with my family. About 1,100 hours in as of
+                  December 2026.</p>
+                </div>
+              </li>
+              <li class="card card--media slider__slide">
+                <div class="art art--square"><img src="assets/img/games/empire-at-war-aotr.webp" alt="Awakening of the Rebellion mod logo" width="480" height="480" loading="lazy" decoding="async"></div>
+                <div class="card__body">
+                  <p class="card__title">Star Wars: Empire at War</p>
+                  <p class="card__text">Twenty years old, but a great modding community keeps it fresh. I play
+                  the Awakening of the Rebellion mod: a Star Wars take on any classic RTS. About 610 hours
+                  in as of December 2026.</p>
+                </div>
+              </li>
+              <li class="card card--media slider__slide">
+                <div class="art art--square">[Logo]</div>
+                <div class="card__body">
+                  <p class="card__title">Minecraft</p>
+                  <p class="card__text">Playing since 2012. My friends, family and I have kept the same
+                  server going for eight years.</p>
+                </div>
+              </li>
+              <li class="card card--media slider__slide">
+                <div class="art art--square"><img src="assets/img/games/shattered-pixel-dungeon.webp" alt="Shattered Pixel Dungeon icon" width="360" height="360" loading="lazy" decoding="async"></div>
+                <div class="card__body">
+                  <p class="card__title">Shattered Pixel Dungeon</p>
+                  <p class="card__text">My go-to for long flights and bus rides, though it gets a little
+                  repetitive.</p>
+                </div>
+              </li>
+              <li class="card card--media slider__slide">
+                <div class="art art--square"><img src="assets/img/games/pokemon-go.webp" alt="Pokémon GO icon" width="480" height="480" loading="lazy" decoding="async"></div>
+                <div class="card__body">
+                  <p class="card__title">Pokémon GO</p>
+                  <p class="card__text">Level 57. I name my Pokémon after people I've met along the way.</p>
+                </div>
+              </li>
+              </ul>
+            </div>
+            <div class="slider__dots">
+              <label for="game-1"><span class="visually-hidden">Star Wars Battlefront II</span></label>
+              <label for="game-2"><span class="visually-hidden">Star Wars: Empire at War</span></label>
+              <label for="game-3"><span class="visually-hidden">Minecraft</span></label>
+              <label for="game-4"><span class="visually-hidden">Shattered Pixel Dungeon</span></label>
+              <label for="game-5"><span class="visually-hidden">Pokémon GO</span></label>
+            </div>
+            <div class="slider__arrows slider__arrows--prev">
+              <span class="slider__btn" aria-hidden="true">←</span>
+              <label class="slider__btn" for="game-1" aria-hidden="true">←</label>
+              <label class="slider__btn" for="game-2" aria-hidden="true">←</label>
+              <label class="slider__btn" for="game-3" aria-hidden="true">←</label>
+              <label class="slider__btn" for="game-4" aria-hidden="true">←</label>
+            </div>
+            <div class="slider__arrows slider__arrows--next">
+              <label class="slider__btn" for="game-2" aria-hidden="true">→</label>
+              <label class="slider__btn" for="game-3" aria-hidden="true">→</label>
+              <label class="slider__btn" for="game-4" aria-hidden="true">→</label>
+              <label class="slider__btn" for="game-5" aria-hidden="true">→</label>
+              <span class="slider__btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="subhead" id="anime">Favourite anime</h3>
+          <div class="slider" role="group" aria-labelledby="anime">
+            <input class="slider__input" type="radio" name="anime" id="anime-1" aria-label="Anime 1 of 4: Attack on Titan" checked>
+            <input class="slider__input" type="radio" name="anime" id="anime-2" aria-label="Anime 2 of 4: Jujutsu Kaisen">
+            <input class="slider__input" type="radio" name="anime" id="anime-3" aria-label="Anime 3 of 4: Spy × Family">
+            <input class="slider__input" type="radio" name="anime" id="anime-4" aria-label="Anime 4 of 4: Nausicaä of the Valley of the Wind">
+            <div class="slider__viewport">
+              <ul class="slider__track">
+              <li class="card card--media slider__slide">
+                <div class="art art--poster"><img src="assets/img/anime/attack-on-titan.webp" alt="Attack on Titan poster" width="480" height="720" loading="lazy" decoding="async"></div>
+                <div class="card__body">
+                  <p class="card__label">Favourite</p>
+                  <p class="card__title">Attack on Titan</p>
+                  <p class="card__text">Favourite character: Armin</p>
+                </div>
+              </li>
+              <li class="card card--media slider__slide">
+                <div class="art art--poster"><img src="assets/img/anime/jujutsu-kaisen.webp" alt="Jujutsu Kaisen poster" width="480" height="720" loading="lazy" decoding="async"></div>
+                <div class="card__body">
+                  <p class="card__label">A close second</p>
+                  <p class="card__title">Jujutsu Kaisen</p>
+                  <p class="card__text">Favourite character: Nanami</p>
+                </div>
+              </li>
+              <li class="card card--media slider__slide">
+                <div class="art art--poster"><img src="assets/img/anime/spy-x-family.webp" alt="Spy × Family poster" width="480" height="720" loading="lazy" decoding="async"></div>
+                <div class="card__body">
+                  <p class="card__label">Also great</p>
+                  <p class="card__title">Spy × Family</p>
+                  <p class="card__text">Favourite character: Yor</p>
+                </div>
+              </li>
+              <li class="card card--media slider__slide">
+                <div class="art art--poster"><img src="assets/img/anime/nausicaa.webp" alt="Nausicaä of the Valley of the Wind poster" width="480" height="720" loading="lazy" decoding="async"></div>
+                <div class="card__body">
+                  <p class="card__label">Also great</p>
+                  <p class="card__title">Nausicaä of the Valley of the Wind</p>
+                  <p class="card__text">Favourite character: the Ohm, the giant bugs with the red eyes</p>
+                </div>
+              </li>
+              </ul>
+            </div>
+            <div class="slider__dots">
+              <label for="anime-1"><span class="visually-hidden">Attack on Titan</span></label>
+              <label for="anime-2"><span class="visually-hidden">Jujutsu Kaisen</span></label>
+              <label for="anime-3"><span class="visually-hidden">Spy × Family</span></label>
+              <label for="anime-4"><span class="visually-hidden">Nausicaä of the Valley of the Wind</span></label>
+            </div>
+            <div class="slider__arrows slider__arrows--prev">
+              <span class="slider__btn" aria-hidden="true">←</span>
+              <label class="slider__btn" for="anime-1" aria-hidden="true">←</label>
+              <label class="slider__btn" for="anime-2" aria-hidden="true">←</label>
+              <label class="slider__btn" for="anime-3" aria-hidden="true">←</label>
+            </div>
+            <div class="slider__arrows slider__arrows--next">
+              <label class="slider__btn" for="anime-2" aria-hidden="true">→</label>
+              <label class="slider__btn" for="anime-3" aria-hidden="true">→</label>
+              <label class="slider__btn" for="anime-4" aria-hidden="true">→</label>
+              <span class="slider__btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section scene scene--sunset" id="hobbies" aria-labelledby="collecting">
+      <h2 class="section__title" id="collecting">Collecting</h2>
+      <ul class="cards" aria-labelledby="collecting">
+        <li class="card">
+          <div class="art art--portrait"><img src="assets/img/about/pokemon-cards.webp" alt="Four graded Pokémon cards in clear cases: Mewtwo GX, Gyarados EX, Primal Kyogre EX and Charizard EX" width="900" height="1200" loading="lazy"></div>
+          <p class="card__title">Pokémon cards</p>
+          <p class="card__text">Mostly cheap illustration rares, plus a few heavier hitters.
+          My favourite Pokémon is Marill.</p>
+          <p class="card__text"><a href="https://www.pricecharting.com/offers?seller=wxv5kzyc3w24tpnz5tnyybyeia&amp;status=collection" target="_blank" rel="noopener noreferrer">See my collection on PriceCharting</a></p>
+        </li>
+        <li class="card">
+          <div class="art art--portrait"><img src="assets/img/about/lego-tower.webp" alt="A stack of unopened LEGO boxes, mostly Botanicals flower sets with a few Star Wars, taller than a person" width="900" height="1200" loading="lazy"></div>
+          <p class="card__title">LEGO</p>
+          <p class="card__text">I grew up on the early LEGO Star Wars sets, then got hooked on the
+          LEGO Botanicals series and started collecting a lot of those.</p>
+          <p class="card__text">The unbuilt pile is now a 6′2″ tower of boxes, saved for when I
+          have a home to put them in.</p>
+          <p class="card__text"><a href="https://www.brickeconomy.com/member/EldonT" target="_blank" rel="noopener noreferrer">See my collection on BrickEconomy</a></p>
+        </li>
+        <li class="card">
+          <div class="art art--portrait"><img src="assets/img/about/vinyl-hisaishi.webp" alt="The record sleeve for Joe Hisaishi's A Symphonic Celebration, music from the Studio Ghibli films, still in its shrink wrap" width="900" height="1200" loading="lazy"></div>
+          <p class="card__title">Vinyl</p>
+          <p class="card__text">I got into records in 2022, when I got my first Audio-Technica turntable
+          (the Bluetooth one). I started with favourite songs and albums I already knew.</p>
+          <p class="card__text">Eventually I'd love a shelf full of soundtracks and Japanese city pop,
+          but those are hard to come by.</p>
+          <p class="card__text"><a href="https://www.discogs.com/user/caint/collection" target="_blank" rel="noopener noreferrer">See my collection on Discogs</a></p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Cain Tipton. Built by hand, served without trackers.</p>
+  </footer>
+</body>
+</html>

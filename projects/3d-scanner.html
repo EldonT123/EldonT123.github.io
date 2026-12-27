@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>DIY 3D scanner · Cain Tipton</title>
+  <meta name="description" content="A turntable 3D scanner built by Cain Tipton from spare robot parts.">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=49">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="top__home" href="../index.html" aria-label="Home">CT</a>
+    <nav aria-label="Pages">
+      <ul class="top__nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../school.html">School</a></li>
+        <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        <li><a href="../work.html">Work</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="page-title">
+      <h1 class="section__title" id="page-title">DIY 3D scanner</h1>
+      <p class="section__intro">A turntable 3D scanner built from spare robot parts. Put an object on the clear turntable and get back a textured, colour 3D model a few minutes later.</p>
+    </section>
+    <nav class="steps" aria-label="Chapters">
+        <ol class="steps__list">
+          <li><a href="#what"><span class="steps__n" aria-hidden="true">1</span><span class="steps__label">Overview</span></a></li>
+          <li><a href="#how"><span class="steps__n" aria-hidden="true">2</span><span class="steps__label">How a scan works</span></a></li>
+          <li><a href="#results"><span class="steps__n" aria-hidden="true">3</span><span class="steps__label">Results</span></a></li>
+          <li><a href="#repair"><span class="steps__n" aria-hidden="true">4</span><span class="steps__label">Kayak bracket</span></a></li>
+          <li><a href="#hardware"><span class="steps__n" aria-hidden="true">5</span><span class="steps__label">Hardware and CAD</span></a></li>
+          <li><a href="#hard"><span class="steps__n" aria-hidden="true">6</span><span class="steps__label">Problems solved</span></a></li>
+          <li><a href="#limits"><span class="steps__n" aria-hidden="true">7</span><span class="steps__label">Limits and next</span></a></li>
+          <li><a href="#code"><span class="steps__n" aria-hidden="true">8</span><span class="steps__label">Code</span></a></li>
+        </ol>
+    </nav>
+    <div class="chapters">
+    <section class="section chapter" id="what" aria-labelledby="what-title">
+      <p class="chapter__count">Chapter 1 of 8</p>
+      <h2 class="section__title" id="what-title">What it does</h2>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>A RealSense D436 depth camera rides on a servo-tilted arm beside a geared turntable.
+          While the table spins, the camera records depth and colour from several heights, and
+          the software turns that into a textured mesh you can open anywhere: <code>.glb</code>,
+          <code>.obj</code> or <code>.ply</code>.</p>
+          <p>Twelve printed ArUco tags around the rim let the scanner calibrate itself on every
+          scan, so the rig doesn't need to be perfectly built to give clean results.</p>
+          <ul class="stack" aria-label="Built with"><li>Python</li><li>Open3D</li><li>OpenCV</li><li>RealSense</li><li>trimesh</li><li>CadQuery</li><li>pytest</li></ul>
+        </div>
+        <figure class="card">
+          <div class="art art--portrait"><img src="../assets/img/projects/scanner/scanner-mug.webp" alt="The white 3D-printed scanner with a brown mug on its clear turntable and the camera arm beside it" width="900" height="1200" loading="lazy"></div>
+          <figcaption class="card__text">The finished rig, scanning a mug.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="how" aria-labelledby="how-title">
+      <p class="chapter__count">Chapter 2 of 8</p>
+      <h2 class="section__title" id="how-title">How a scan works</h2>
+      <ol class="timeline">
+        <li><p class="timeline__when">Capture</p><p>The camera arm stops at six tilts, from 10° to 80°. At each one the table turns a full circle at 10° a second without stopping, and a frame is kept every 5°: 72 frames a ring, 432 a scan, in depth (848×480) and colour (1280×720). Each frame is timestamped from when the camera actually took it, and the table's angle is interpolated to that moment. A full scan takes about four minutes.</p></li>
+        <li><p class="timeline__when">Calibrate</p><p>Every scan calibrates itself from its own frames. The twelve rim tags give the camera's pose for each frame, and the table servo's angle is kept as a fallback and cross-check: the two agree to about 0.1°.</p></li>
+        <li><p class="timeline__when">Align</p><p>The six rings of cleaned depth are aligned to each other with ICP, to about 0.6 mm.</p></li>
+        <li><p class="timeline__when">Fuse</p><p>The aligned depth is fused into a single surface with TSDF fusion at 1 mm voxels.</p></li>
+        <li><p class="timeline__when">Clean up</p><p>The mesh is trimmed below the object, capped on the bottom, smoothed and reduced to about 100,000 triangles.</p></li>
+        <li><p class="timeline__when">Texture</p><p>A custom texture projector picks the best colour view for each part of the surface, favouring head-on, sharp frames, damping highlights, evening out exposure between frames and skipping blurred ones. The result is written as a <code>.glb</code> you can open anywhere. Finishing takes about five minutes on a laptop CPU.</p></li>
+      </ol>
+    </section>
+    <section class="section chapter" id="results" aria-labelledby="results-title">
+      <p class="chapter__count">Chapter 3 of 8</p>
+      <h2 class="section__title" id="results-title">Results</h2>
+      <figure class="card figure--wide">
+        <div class="art art--wide"><img src="../assets/img/projects/scanner/mug-model.webp" alt="Three views of the finished, textured 3D model of a glazed brown and green mug: two sides and the top" width="1680" height="560" loading="lazy"></div>
+        <figcaption class="card__text">The finished mug model: about 100,000 triangles with a baked colour texture.</figcaption>
+      </figure>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>A live scan window built with Open3D's GUI shows the scan as it happens: progress
+          and time left, the colour feed with the tags outlined, a depth inset, and a 3D point
+          cloud that grows ring by ring. It can replay saved scans, run the finishing step with
+          one button, and stop safely by halting the table and parking the arm.</p>
+          <p>In a simulated scan of a test object, the reconstruction lands within 0.07 mm on
+          average, with 95% of points within 0.21 mm. Real objects aren't measured that
+          precisely yet.</p>
+        </div>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/scanner/camera-view.webp" alt="The depth camera's colour view of the mug sitting on the white geared turntable, with the camera arm at the right" width="860" height="645" loading="lazy"></div>
+          <figcaption class="card__text">What the camera sees mid-scan.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="repair" aria-labelledby="repair-title">
+      <p class="chapter__count">Chapter 4 of 8</p>
+      <h2 class="section__title" id="repair-title">Real use: a broken kayak bracket</h2>
+      <div class="prose">
+        <p>The first real job was replacing a broken bracket from a kayak. I scanned it twice,
+        merged the two scans with ICP, then pulled its outline and profile out of the merged
+        model.</p>
+        <p>From the scan plus a few caliper measurements, I modelled a replacement in CadQuery.
+        It went through ten versions in one day, ending at 38.6 × 96.8 × 28.8 mm.
+        [To fill in: did you print it, and does it fit?]</p>
+      </div>
+    </section>
+    <section class="section chapter" id="hardware" aria-labelledby="hardware-title">
+      <p class="chapter__count">Chapter 5 of 8</p>
+      <h2 class="section__title" id="hardware-title">Hardware and CAD</h2>
+      <div class="prose">
+        <p>Every printed part is parametric CadQuery, with an automatic clash check at three arm
+        angles. A servo turns the table through a 20-tooth pinion and a 140-tooth ring gear (7:1)
+        that rides on 24 BBs in a V-groove around a fixed cone. A second servo swings the camera
+        arm from level to nearly overhead; the camera slides along the arm to sit 255–325 mm
+        from the pivot, with a counterweight behind it.</p>
+        <p>Two Feetech STS3215 servos share one USB adapter and a 5 V supply. The rest is a clear
+        acrylic plate, a wooden base board and about 30 hours of printing in PLA and PETG. Every
+        hardware command also runs with <code>--fake</code>, a simulator that ray-casts a test
+        object, so the software is tested without the rig.</p>
+      </div>
+      <div class="cards cards--gallery">
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/scanner/cad-overview.webp" alt="Labelled CAD render of the assembled scanner: base board, fixed cone, geared rim with clear plate, backdrop, tower with tilt servo, and the swing arm holding the RealSense camera" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">The full assembly in CAD, every part labelled.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/scanner/cad-table-stack.webp" alt="Exploded CAD view of the turntable stack: acrylic disc, shim ring, geared rim with tag pockets, BB cage and the cone with its V-groove" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">The turntable stack, exploded.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/scanner/cad-tower-arm.webp" alt="CAD render of the tower, tilt servo and swing arm with counterweight, set at 30 degrees" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">Tower, tilt servo and swing arm.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/scanner/frame-top.webp" alt="Top view of a white board with a servo and a printed arm laid out on it" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">Laying out the arm and servo on the base board.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/scanner/camera-arm.webp" alt="A white printed tower and swing arm standing on the base board, with a servo on a stand" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">The tower and swing arm going up.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/scanner/turntable-side.webp" alt="The scanner from the side with a mug on the turntable, showing the ring gear and pinion" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">Turntable, gears and camera arm together.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/scanner/turntable-top.webp" alt="Top view of the scanner showing the large ring gear around the clear plate" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">From above: the ring gear and the clear plate.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="hard" aria-labelledby="hard-title">
+      <p class="chapter__count">Chapter 6 of 8</p>
+      <h2 class="section__title" id="hard-title">Problems solved</h2>
+      <ul class="points">
+        <li>The tag calibration kept fitting slightly wrong. The fit residuals, not my eyes, showed why: the tags had been glued on clockwise, and one was upside down. The first real calibration also showed the camera sat about 20 mm lower than in the CAD.</li>
+        <li>Several Open3D functions returned empty meshes, hung or wrote broken files, so I switched to Open3D's newer fusion API, wrote my own texture projector and export the model with trimesh.</li>
+        <li>The mug's handle vanished: it was closer than the D436's 171 mm minimum range. Shifting the camera's disparity range to 138–532 mm brought it back without losing the far side at the lowest arm angle.</li>
+        <li>The one-piece cone failed to print because its supports collapsed, so it's now three support-free pieces with spigot joints, checked by an automatic fit test.</li>
+        <li>The acrylic disc came in at 177 mm instead of the planned size, so the CAD makes shim rings to fit whatever disc you have.</li>
+      </ul>
+    </section>
+    <section class="section chapter" id="limits" aria-labelledby="limits-title">
+      <p class="chapter__count">Chapter 7 of 8</p>
+      <h2 class="section__title" id="limits-title">Limits and next steps</h2>
+      <p class="section__intro">Matte objects scan best; shiny, black or see-through surfaces need a light matte spray. The room's lighting gets baked into the texture, so soft, even light helps. The underside comes out as a flat cap for now. Next: two-pass scans that flip the object and merge both halves, a camera inside the cone for the underside, and diffuse lighting with locked exposure.</p>
+    </section>
+    <section class="section chapter" id="code" aria-labelledby="code-title">
+      <p class="chapter__count">Chapter 8 of 8</p>
+      <h2 class="section__title" id="code-title">Code</h2>
+      <p class="section__intro">The software, the printable parts, a build guide and an example mug scan are all in the repo.</p>
+      <ul class="contact__links"><li><a href="https://github.com/EldonT123/3D_Scanner" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li><li><a href="../projects.html">All projects</a></li></ul>
+    </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Cain Tipton. Built by hand, served without trackers.</p>
+  </footer>
+</body>
+</html>

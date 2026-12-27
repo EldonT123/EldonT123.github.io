@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ROB · Cain Tipton</title>
+  <meta name="description" content="ROB, a home manipulation robot built by Cain Tipton.">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=49">
+  <script type="module" src="../assets/js/rob-model.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="top__home" href="../index.html" aria-label="Home">CT</a>
+    <nav aria-label="Pages">
+      <ul class="top__nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../school.html">School</a></li>
+        <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        <li><a href="../work.html">Work</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="page-title">
+      <h1 class="section__title" id="page-title">ROB</h1>
+      <p class="section__intro">A home robot that finds laundry, picks it up and puts it away.</p>
+    </section>
+    <nav class="steps" aria-label="Chapters">
+        <ol class="steps__list">
+          <li><a href="#what"><span class="steps__n" aria-hidden="true">1</span><span class="steps__label">Overview</span></a></li>
+          <li><a href="#hardware"><span class="steps__n" aria-hidden="true">2</span><span class="steps__label">Hardware</span></a></li>
+          <li><a href="#how"><span class="steps__n" aria-hidden="true">3</span><span class="steps__label">How it works</span></a></li>
+          <li><a href="#teach"><span class="steps__n" aria-hidden="true">4</span><span class="steps__label">Teaching it</span></a></li>
+          <li><a href="#jetson"><span class="steps__n" aria-hidden="true">5</span><span class="steps__label">On the robot</span></a></li>
+          <li><a href="#perception"><span class="steps__n" aria-hidden="true">6</span><span class="steps__label">Finding laundry</span></a></li>
+          <li><a href="#results"><span class="steps__n" aria-hidden="true">7</span><span class="steps__label">Results</span></a></li>
+          <li><a href="#build"><span class="steps__n" aria-hidden="true">8</span><span class="steps__label">Build log</span></a></li>
+          <li><a href="#hard"><span class="steps__n" aria-hidden="true">9</span><span class="steps__label">What was hard</span></a></li>
+          <li><a href="#status"><span class="steps__n" aria-hidden="true">10</span><span class="steps__label">Where it's at</span></a></li>
+        </ol>
+    </nav>
+    <div class="chapters">
+    <section class="section chapter" id="what" aria-labelledby="what-title">
+      <p class="chapter__count">Chapter 1 of 10</p>
+      <h2 class="section__title" id="what-title">What it does</h2>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>ROB is a long-term personal project that I hope to keep building on for years to
+          come, in my free time and once I finally settle down somewhere. ROB is a mobile robot
+          with two arms mounted on a vertical lift track. It combines two open-source research
+          robots into one that is, in my opinion, better than either.</p>
+          <p>The first thing I wanted ROB doing was going around my house, picking up laundry
+          and putting it in a laundry box.</p>
+          <ul class="stack" aria-label="Built with"><li>Python</li><li>PyTorch</li><li>LeRobot</li><li>ACT</li><li>ZeroMQ</li><li>Jetson Orin Nano</li><li>RealSense</li></ul>
+        </div>
+        <figure class="card">
+          <div class="art art--auto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/projects/rob/rob-deck-still.webp"><img src="../assets/img/projects/rob/rob-deck.webp" alt="ROB on a wooden deck outside: a tall white column on a white base, with a camera on top and both black arms moving at its sides" width="218" height="388"></picture></div>
+          <figcaption class="card__text">ROB out on the deck, arms moving.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="hardware" aria-labelledby="hardware-title">
+      <p class="chapter__count">Chapter 2 of 10</p>
+      <h2 class="section__title" id="hardware-title">Hardware</h2>
+      <div class="bot">
+        <div class="bot__view">
+          <img class="bot__poster" src="../assets/img/projects/rob/model-still.webp" alt="A 3D model of ROB: a white base on three omni wheels, a tall white column with a lift carriage, two black arms reaching forward, and a camera on top" width="1000" height="1000">
+        </div>
+        <div class="bot__side">
+          <fieldset class="bot__picker">
+            <legend class="visually-hidden">Look closer at a part of ROB</legend>
+            <input class="bot__input" type="radio" name="bot" id="bot-all" checked><label class="bot__pick" for="bot-all">Whole robot</label>
+            <input class="bot__input" type="radio" name="bot" id="bot-arms"><label class="bot__pick" for="bot-arms">Arms</label>
+            <input class="bot__input" type="radio" name="bot" id="bot-base"><label class="bot__pick" for="bot-base">Base and lift</label>
+            <input class="bot__input" type="radio" name="bot" id="bot-eyes"><label class="bot__pick" for="bot-eyes">Eyes</label>
+            <input class="bot__input" type="radio" name="bot" id="bot-brain"><label class="bot__pick" for="bot-brain">Brain</label>
+          </fieldset>
+          <p class="bot__hint">Drag to turn ROB around. Click a part, or pick one above, to zoom in.</p>
+          <ul class="points bot__notes">
+            <li class="bot__note bot__note--arms"><strong>Arms:</strong> two 3D-printed arms, each with six joints and a gripper on Feetech servos, plus two matching leader arms I move by hand to teleoperate them.</li>
+            <li class="bot__note bot__note--base"><strong>Base:</strong> three omni wheels 120° apart, so it can drive in any direction, and a lead-screw lift that raises and lowers the arms.</li>
+            <li class="bot__note bot__note--eyes"><strong>Eyes:</strong> a RealSense D436 colour and depth camera on a pan-tilt head, plus a camera on each wrist.</li>
+            <li class="bot__note bot__note--brain"><strong>Brain:</strong> an NVIDIA Jetson Orin Nano (8 GB) on board, held on the back post by a mount I designed to replace the Raspberry Pi mount. Models train on my desktop's RTX 5060.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="section__intro">The robot's host program runs a 50 Hz control loop with a one-second watchdog and current limits on every servo. The policy runner, perception and mission script talk to it over ZeroMQ, where the newest command always wins.</p>
+    </section>
+    <section class="section chapter" id="how" aria-labelledby="how-title">
+      <p class="chapter__count">Chapter 3 of 10</p>
+      <h2 class="section__title" id="how-title">How a pickup works</h2>
+      <ol class="timeline">
+        <li><p class="timeline__when">1 · Search</p><p>Stop, look around with the head camera, and pick out anything that looks like clothing on the floor.</p></li>
+        <li><p class="timeline__when">2 · Approach</p><p>Drive over in short legs of up to 30 cm and park so the garment sits on a mark in front of one arm, usually within 0.5–3 cm.</p></li>
+        <li><p class="timeline__when">3 · Pick</p><p>The learned ACT policy takes over and lifts the garment into a carry pose.</p></li>
+        <li><p class="timeline__when">4 · Find the box</p><p>Look for the box, or remember where it was last seen. A small tracker keeps every object's position up to date as the robot drives.</p></li>
+        <li><p class="timeline__when">5 · Drop</p><p>Park beside the box and play back a taught drop motion.</p></li>
+      </ol>
+    </section>
+    <section class="section chapter" id="teach" aria-labelledby="teach-title">
+      <p class="chapter__count">Chapter 4 of 10</p>
+      <h2 class="section__title" id="teach-title">Teaching it to pick</h2>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>I recorded every demonstration myself, driving ROB's arms with the leader arms
+          across seven or eight garments, two rooms, and both bright and dim light. Each episode
+          saves all the camera feeds and the arm positions 20 times a second.</p>
+          <p>The policy is ACT (Action Chunking with Transformers): about 52 million parameters
+          that look at the three cameras and the arm positions, then plan the next 2.5 seconds of
+          motion at once. Over three weeks it went through six versions; the latest was fine-tuned
+          for 50,000 steps, about four and a half hours on the RTX 5060.</p>
+        </div>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/head-view.webp" alt="The head camera's view looking down at both robot arms, with a garment on a wooden floor in a dim kitchen" width="640" height="480" loading="lazy"></div>
+          <figcaption class="card__text">The head camera's view during a recorded episode.</figcaption>
+        </figure>
+      </div>
+      <table class="courses rob-data">
+        <caption>Demonstration datasets</caption>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">Episodes</th><th scope="col">Frames</th></tr></thead>
+        <tbody>
+          <tr><td>Laundry to box</td><td>89</td><td>66,250</td></tr>
+          <tr><td>Session 2</td><td>40</td><td>18,168</td></tr>
+          <tr><td>Session 3</td><td>80</td><td>39,377</td></tr>
+          <tr><td>Session 4</td><td>40</td><td>22,089</td></tr>
+          <tr><td>Carry</td><td>72</td><td>48,408</td></tr>
+          <tr><td>Total</td><td>321</td><td>194,292</td></tr>
+        </tbody>
+      </table>
+      <figure class="card figure--wide">
+        <div class="art art--auto"><img src="../assets/img/projects/rob/camera-views.webp" alt="Three camera views side by side: a gripper's fingers above a wooden floor, a cardboard box seen straight on, and a gripper reaching beside the box" width="1696" height="420" loading="lazy"></div>
+        <figcaption class="card__text">What ROB sees during a pick, from its wrist and head cameras.</figcaption>
+      </figure>
+      <h3 class="subhead">What the data taught me</h3>
+      <ul class="points">
+        <li>81 of my first 87 demonstrations started with a pause of two seconds or more, so the robot learned to hesitate before every pick.</li>
+        <li>I barely rotated the wrist while recording, so the policy never learned to either. A policy can only be as good as the demonstrations.</li>
+      </ul>
+    </section>
+    <section class="section chapter" id="jetson" aria-labelledby="jetson-title">
+      <p class="chapter__count">Chapter 5 of 10</p>
+      <h2 class="section__title" id="jetson-title">Running it on the robot</h2>
+      <p class="section__intro">On a laptop CPU, one ACT decision took 774 ms: far too slow to steer an arm. On the Jetson I moved inference to a background thread and switched it to half precision, cutting it from 96 to 74 ms. The control loop went from 10 to 26 updates a second, and the policy replans 8.5 times a second instead of 3.5.</p>
+    </section>
+    <section class="section chapter" id="perception" aria-labelledby="perception-title">
+      <p class="chapter__count">Chapter 6 of 10</p>
+      <h2 class="section__title" id="perception-title">Finding laundry</h2>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>Today ROB finds clothes with geometry alone: it fits the floor plane with RANSAC,
+          masks out its own arms, then looks for anything sitting on the floor of the right height
+          and colour. That's good enough to find all 9 of 9 test garments out to 2.5 m, within
+          9 cm, but it can't tell a shirt from a white object lying next to it.</p>
+        </div>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/perception-overlay.webp" alt="Head-camera view with the floor coloured green, boxes around detected items and obstacles with their distances, and a note that a shirt and a white object were merged into one item" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">Floor removed, objects measured, and a shirt merged with a white object.</figcaption>
+        </figure>
+      </div>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>So I tested off-the-shelf detectors on 112 of ROB's own frames. The best, YOLOE-11L,
+          found only 48% of the garments at 52% precision, and almost nothing in dim rooms.
+          Boxes were easy: 40 of 40. None were good enough for laundry, so I'm training my own.</p>
+          <p>To label training photos without doing it by hand, ROB photographs a spot empty, then
+          again with clothes laid out; the difference between the two, cleaned up by SAM 2.1,
+          gives the labels.</p>
+        </div>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/detector-yoloe.webp" alt="A grid of head-camera frames with YOLOE detection boxes, finding the boxes but missing many of the garments" width="960" height="720" loading="lazy"></div>
+          <figcaption class="card__text">Off-the-shelf YOLOE: finds the box, misses much of the laundry.</figcaption>
+        </figure>
+      </div>
+      <figure class="card figure--wide">
+        <div class="art art--auto"><img src="../assets/img/projects/rob/autolabel-pair.webp" alt="Two overhead photos of the same bedroom floor: empty on the left, and with a green shirt and grey shorts laid out on the right" width="1292" height="480" loading="lazy"></div>
+        <figcaption class="card__text">Empty floor, then clothes laid out: the difference becomes the training label.</figcaption>
+      </figure>
+    </section>
+    <section class="section chapter" id="results" aria-labelledby="results-title">
+      <p class="chapter__count">Chapter 7 of 10</p>
+      <h2 class="section__title" id="results-title">Results so far</h2>
+      <div class="split">
+        <div>
+          <ul class="points">
+            <li>In a structured test of the fifth policy, 20 of 34 picks succeeded (14 cleanly on the first try), including 4 of 4 on the main right-arm mark.</li>
+            <li>Across those runs, 82% reached the garment, 79% lifted it, 71% carried it and 68% placed it. Clean runs took 22–45 seconds.</li>
+            <li>In a simulated sweep, 293 of 300 parking attempts succeeded, with a median error of 1.9 cm.</li>
+          </ul>
+        </div>
+        <figure class="card">
+          <div class="art art--auto"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/img/projects/rob/pick-demo-still.webp"><img src="../assets/img/projects/rob/pick-demo.webp" alt="ROB's arm reaches down, grabs a grey cloth off the floor, lifts it and drops it into a cardboard box" width="300" height="538" loading="lazy"></picture></div>
+          <figcaption class="card__text">A learned pick: cloth off the floor and into the box.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="build" aria-labelledby="build-title">
+      <p class="chapter__count">Chapter 8 of 10</p>
+      <h2 class="section__title" id="build-title">Build log</h2>
+      <p class="section__intro">From a bare column to a robot sitting next to the laundry pile.</p>
+      <div class="cards cards--gallery">
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/base-column.webp" alt="The robot's white base with a bare vertical column and nothing else mounted" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">Where it started: the base and the bare column.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/printed-parts.webp" alt="A large white 3D-printed part held in one hand" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">Printed body parts, fresh off the printer.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/servos.webp" alt="Servo motors, mounting hardware and a small controller board laid out on a blue work mat" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">Servos and the controller board, laid out before the arm build.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/first-arm.webp" alt="A black robot arm assembled on a wooden table" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">The first arm, assembled.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/arm-mounted.webp" alt="The black arm and wrist camera mounted on the robot's white column" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">The arm mounted on the robot.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/arm-test.webp" alt="Close-up of the arm on the robot with loose wiring around it" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">Wiring the arm on the robot.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/jetson-ubuntu.webp" alt="A monitor showing an Ubuntu desktop with a terminal open" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">The Jetson, finally booted into Ubuntu.</figcaption>
+        </figure>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/laundry-floor.webp" alt="Overhead view of the robot on a wooden floor next to piles of clothes" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">ROB next to its first job: the laundry.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="hard" aria-labelledby="hard-title">
+      <p class="chapter__count">Chapter 9 of 10</p>
+      <h2 class="section__title" id="hard-title">What was hard</h2>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>Getting the Jetson to boot at all. A firmware update wouldn't apply, so the installer
+          stopped itself with "ISO boot loop detected, halting".
+          [To fill in: how you got past it]</p>
+          <p>A slow reader was getting only 3 of every 30 camera readings fresh; reading in bursts
+          fixed it, 30 of 30. A mystery "crash" of the robot's host program turned out to be a
+          built-in 100-minute session limit, and other dropouts were brownouts from a low
+          battery.</p>
+          <p>Two camera streams had swapped names: the one labelled "chest" was really the left
+          wrist camera, which quietly confused everything that used them.</p>
+        </div>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/rob/boot-loop.webp" alt="A black screen of boot log text ending in 'L4TLauncher: Iso boot loop detected, halting'" width="1200" height="900" loading="lazy"></div>
+          <figcaption class="card__text">The Jetson refusing to install.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="status" aria-labelledby="status-title">
+      <p class="chapter__count">Chapter 10 of 10</p>
+      <h2 class="section__title" id="status-title">Where it's at</h2>
+      <p class="section__intro">Every stage has worked on the real robot, including a towel picked up and dropped in the box, but not yet in one clean run from start to finish. Next: the custom laundry detector, then mapping, then vision-language-action models like SmolVLA. [To fill in: anything since November, and a demo video]</p>
+    </section>
+    </div>
+    <section class="section" id="next" aria-labelledby="next-title">
+      <h2 class="section__title" id="next-title">More</h2>
+      <ul class="contact__links"><li><a href="../projects.html">All projects</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Cain Tipton. Built by hand, served without trackers.</p>
+  </footer>
+</body>
+</html>

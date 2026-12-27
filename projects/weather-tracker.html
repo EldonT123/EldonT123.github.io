@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Weather hazard tracker · Cain Tipton</title>
+  <meta name="description" content="A geospatial weather hazard tracker built for Environment and Climate Change Canada, by Cain Tipton.">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=49">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="top__home" href="../index.html" aria-label="Home">CT</a>
+    <nav aria-label="Pages">
+      <ul class="top__nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../school.html">School</a></li>
+        <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        <li><a href="../work.html">Work</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="page-title">
+      <h1 class="section__title" id="page-title">Weather hazard tracker</h1>
+      <p class="section__intro">Forecasters draw, store and search past extreme-weather events on a map.</p>
+    </section>
+    <section class="section" id="what" aria-labelledby="what-title">
+      <h2 class="section__title" id="what-title">What it does</h2>
+      <p class="section__intro">Built at Environment and Climate Change Canada for the forecasters in the Vancouver office [To fill in: Pacific Storm Prediction Centre or Coastal Prediction Centre?]. It replaced an Excel workflow with one place to record extreme-weather events, so forecasters can see an event's lasting effects and judge compounded risks.</p>
+      <ul class="stack" aria-label="Built with"><li>React</li><li>Leaflet</li><li>Node.js</li><li>Express</li><li>Electron</li></ul>
+    </section>
+    <section class="section" id="how" aria-labelledby="how-title">
+      <h2 class="section__title" id="how-title">How it works</h2>
+      <ol class="timeline">
+        <li><p class="timeline__when">Step 1</p><p>Enter the event's details: name, contributor, time, hazard type, severity, vulnerabilities, evidence.</p></li>
+        <li><p class="timeline__when">Step 2</p><p>Draw the affected area as a polygon on the map.</p></li>
+        <li><p class="timeline__when">Step 3</p><p>Save it to the server, where sessions are stored as GeoJSON by hazard type, year, month and day.</p></li>
+        <li><p class="timeline__when">Step 4</p><p>Search and filter by hazard type, keyword, contributor and date; edit any polygon later.</p></li>
+      </ol>
+      <p class="section__intro">It also imports GeoJSON, KML, CSV and Shapefiles, supports custom hazard types with matching legends, and ships as a Windows desktop app through Electron. A 3D CesiumJS view was prototyped.</p>
+    </section>
+    <section class="section" id="hard" aria-labelledby="hard-title">
+      <h2 class="section__title" id="hard-title">What was hard</h2>
+      <p class="section__intro">[To fill in: design decisions, what forecasters asked for]</p>
+    </section>
+    <section class="section" id="links" aria-labelledby="links-title">
+      <h2 class="section__title" id="links-title">Code</h2>
+      <ul class="contact__links"><li><a href="https://github.com/EldonT123/Weatther-Hazard-Tracker" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li></ul>
+      <p class="section__intro">[To fill in: screenshots of the map and edit pane]</p>
+    </section>
+    <section class="section" id="next" aria-labelledby="next-title">
+      <h2 class="section__title" id="next-title">More</h2>
+      <ul class="contact__links"><li><a href="../projects.html">All projects</a></li></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Cain Tipton. Built by hand, served without trackers.</p>
+  </footer>
+</body>
+</html>

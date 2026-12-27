@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Card stat reader · Cain Tipton</title>
+  <meta name="description" content="A real-time Pokémon card stat reader on a Raspberry Pi AI camera, by Cain Tipton.">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=49">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="top__home" href="../index.html" aria-label="Home">CT</a>
+    <nav aria-label="Pages">
+      <ul class="top__nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../school.html">School</a></li>
+        <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        <li><a href="../work.html">Work</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section" aria-labelledby="page-title">
+      <h1 class="section__title" id="page-title">Card stat reader</h1>
+      <p class="section__intro">Point a camera at a Pokémon card and get its live stats.</p>
+    </section>
+    <nav class="steps" aria-label="Chapters">
+        <ol class="steps__list">
+          <li><a href="#what"><span class="steps__n" aria-hidden="true">1</span><span class="steps__label">Overview</span></a></li>
+          <li><a href="#how"><span class="steps__n" aria-hidden="true">2</span><span class="steps__label">How it works</span></a></li>
+          <li><a href="#training"><span class="steps__n" aria-hidden="true">3</span><span class="steps__label">Training the detector</span></a></li>
+          <li><a href="#reading"><span class="steps__n" aria-hidden="true">4</span><span class="steps__label">Reading a card</span></a></li>
+          <li><a href="#camera"><span class="steps__n" aria-hidden="true">5</span><span class="steps__label">On the AI camera</span></a></li>
+          <li><a href="#hard"><span class="steps__n" aria-hidden="true">6</span><span class="steps__label">What was hard</span></a></li>
+          <li><a href="#code"><span class="steps__n" aria-hidden="true">7</span><span class="steps__label">Code</span></a></li>
+        </ol>
+    </nav>
+    <div class="chapters">
+    <section class="section chapter" id="what" aria-labelledby="what-title">
+      <p class="chapter__count">Chapter 1 of 7</p>
+      <h2 class="section__title" id="what-title">What it does</h2>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>Hold a Pokémon card up to the camera and press the space bar. A custom YOLOv8n model
+          finds the card, its name and its card number. Tesseract OCR reads the text inside those
+          boxes, and the Pokémon TCG API looks the card up.</p>
+          <p>A window then pops up with the card's set, number, rarity, HP, release date and
+          current market price.</p>
+          <p>I trained the model to run on a Raspberry Pi 5 with Sony's IMX500 AI camera, which
+          runs the detector on the camera chip itself. I also designed and 3D-printed a case for
+          the camera.</p>
+          <ul class="stack" aria-label="Built with"><li>Python</li><li>YOLOv8n</li><li>Ultralytics</li><li>Roboflow</li><li>Tesseract</li><li>OpenCV</li><li>Raspberry Pi 5</li><li>Sony IMX500</li><li>Fusion 360</li></ul>
+        </div>
+        <figure class="card">
+          <div class="art art--auto"><img src="../assets/img/projects/card-reader/result.webp" alt="A window titled M Venusaur-EX - Card Info, showing the card's picture and its details: set XY, card number 2, rarity Rare Holo EX, HP 230, released 2014/02/05, market price $18.23" width="495" height="568"></div>
+          <figcaption class="card__text">The result for a Mega Venusaur EX, with live price data.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="how" aria-labelledby="how-title">
+      <p class="chapter__count">Chapter 2 of 7</p>
+      <h2 class="section__title" id="how-title">How it works</h2>
+      <div class="split">
+        <ol class="timeline">
+          <li><p class="timeline__when">Gather</p><p>Pokémon card photos from a Kaggle dataset.</p></li>
+          <li><p class="timeline__when">Label</p><p>Boxes drawn on Roboflow around each card, its name, its card number and its set symbol, then augmented with 90° turns, shear and noise.</p></li>
+          <li><p class="timeline__when">Train</p><p>A YOLOv8n detector trained with Ultralytics, the smallest YOLOv8, so it could fit on the camera.</p></li>
+          <li><p class="timeline__when">Export</p><p>Quantized to 8-bit and packed for the IMX500 camera.</p></li>
+          <li><p class="timeline__when">Read</p><p>Each detected box is cropped and read with Tesseract OCR.</p></li>
+          <li><p class="timeline__when">Look up</p><p>The name and number go to the Pokémon TCG API, which returns the card's details and price.</p></li>
+        </ol>
+        <figure class="card">
+          <div class="art art--auto"><img src="../assets/img/projects/card-reader/workflow.webp" alt="Flowchart: gather a dataset, annotate it, export labels and images, split into train, validation and test sets, train YOLOv8n with Ultralytics, export the model to .rpk, quantize it for the Sony IMX500, run it on a Raspberry Pi to detect cards, use Tesseract to read the text, then pull data from the API and display the stats" width="592" height="271" loading="lazy"></div>
+          <figcaption class="card__text">The whole pipeline, from dataset to card stats.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="training" aria-labelledby="training-title">
+      <p class="chapter__count">Chapter 3 of 7</p>
+      <h2 class="section__title" id="training-title">Training the detector</h2>
+      <div class="prose">
+        <p>I labelled the dataset on Roboflow with four kinds of box: the whole card, the name,
+        the card number and the set symbol. Turning the set symbol into a label meant one class
+        for every set, so the model ended up with about 70 classes.</p>
+        <p>Training ran for 20 epochs on an old laptop GPU with 4 GB of memory, in under an hour.
+        The model learned the boxes that matter for reading a card: it finds the card itself with
+        near-total confidence, and the name and number boxes most of the time.</p>
+        <p>The set symbols were another story. Most sets had only a handful of examples, so the
+        model rarely found them, and they pulled its overall score (mAP50) down to 0.20. That's
+        why the reader identifies a card by its name and number, which OCR can read, rather than
+        by its set symbol.</p>
+      </div>
+      <figure class="card figure--wide">
+        <div class="art art--auto"><img src="../assets/img/projects/card-reader/predictions.webp" alt="A grid of sixteen validation photos of Pokémon cards on a dark mat, each with predicted boxes: card at 1.0 confidence, Name between 0.3 and 0.9, card_number between 0.3 and 0.8, and an occasional set label such as Silver Tempest or Sun - Moon" width="1200" height="688" loading="lazy"></div>
+        <figcaption class="card__text">The model's predictions on validation photos it never trained on.</figcaption>
+      </figure>
+    </section>
+    <section class="section chapter" id="reading" aria-labelledby="reading-title">
+      <p class="chapter__count">Chapter 4 of 7</p>
+      <h2 class="section__title" id="reading-title">Reading a card</h2>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>The reader is one Python script. It shows a live camera feed: the space bar captures
+          the current frame, P opens a photo from disk instead, and Esc quits. I added the photo
+          option because my laptop's webcam was too blurry for OCR.</p>
+          <p>For each detected box, the script crops that part of the image and runs Tesseract on
+          it. The card number is cleaned down to letters, digits and the slash, so
+          <code>25/73</code> survives but stray marks don't.</p>
+          <p>With a name and a number in hand, it searches the Pokémon TCG API for a card with
+          that name and number, retrying if the request times out. A match opens a window with
+          the card's details beside the annotated photo.</p>
+        </div>
+        <figure class="card">
+          <div class="art art--auto"><img src="../assets/img/projects/card-reader/detect.webp" alt="A Mega Venusaur EX card held in front of a Poké Ball, with boxes labelled card 96%, Name 46%, and two small boxes on the card number at 52% and 42%" width="394" height="525" loading="lazy"></div>
+          <figcaption class="card__text">Detection on a live photo: the card, its name and its number.</figcaption>
+        </figure>
+      </div>
+      <figure class="card figure--wide">
+        <div class="art art--auto"><img src="../assets/img/projects/card-reader/console.webp" alt="Console log: the model finds 1 Name, 1 card and 1 card_number in 119 ms, OCR reads the name as Manaphy and the number as 25/73, then it queries the Pokémon TCG API for Manaphy 25/73" width="1200" height="444" loading="lazy"></div>
+        <figcaption class="card__text">The script logs each step: detect, crop, read, then look up.</figcaption>
+      </figure>
+    </section>
+    <section class="section chapter" id="camera" aria-labelledby="camera-title">
+      <p class="chapter__count">Chapter 5 of 7</p>
+      <h2 class="section__title" id="camera-title">On the AI camera</h2>
+      <div class="split">
+        <div class="prose prose--flush">
+          <p>The Sony IMX500 has a small neural-network processor built into the camera, so it
+          can run a detector without loading the Pi. The catch is that the model has to fit in
+          8 MB of memory.</p>
+          <p>I exported the trained model through Ultralytics' IMX500 path, with 8-bit weights,
+          working around an export bug along the way. On the Pi, Raspberry Pi's
+          <code>picamera2</code> examples run it on the live feed at 25 frames a second.</p>
+          <p>I also designed a protective case for the camera in Fusion 360 and printed it.</p>
+        </div>
+        <figure class="card">
+          <div class="art art--photo"><img src="../assets/img/projects/card-reader/case.webp" alt="Render of a small dark rounded-square case with a lens hole in the top and a slot in the side for the ribbon cable" width="1000" height="750" loading="lazy"></div>
+          <figcaption class="card__text">The camera case I designed, with a lens opening and a cable slot.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section chapter" id="hard" aria-labelledby="hard-title">
+      <p class="chapter__count">Chapter 6 of 7</p>
+      <h2 class="section__title" id="hard-title">What was hard</h2>
+      <ul class="points">
+        <li><strong>Memory on the camera.</strong> The quantized model filled the IMX500's
+        whole 8 MB, and it lost accuracy on the camera. Improving the on-camera version is still in
+        progress, so for now the full reader runs on a computer with a camera.</li>
+        <li><strong>Too many classes.</strong> One class per set spread the data too thin. The
+        boxes that mattered trained well; the set symbols didn't.</li>
+        <li><strong>OCR is picky.</strong> Blurry photos fail: if I can't read the card in the
+        photo, neither can the program. Cards with unusual name layouts are also hard, and Mega
+        Venusaur EX is about the limit.</li>
+        <li><strong>The lookup has limits.</strong> The Pokémon TCG API only had sets up to
+        2021 when I built this, so newer cards don't match.</li>
+      </ul>
+    </section>
+    <section class="section chapter" id="code" aria-labelledby="code-title">
+      <p class="chapter__count">Chapter 7 of 7</p>
+      <h2 class="section__title" id="code-title">Code</h2>
+      <p class="section__intro">The repository has the reader script, the trained model, the training results and the case files.</p>
+      <ul class="contact__links"><li><a href="https://github.com/EldonT123/Pokemon_card_detector" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li><li><a href="../projects.html">All projects</a></li></ul>
+    </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Cain Tipton. Built by hand, served without trackers.</p>
+  </footer>
+</body>
+</html>
